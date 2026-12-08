@@ -1,0 +1,760 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,top=17mm,bottom=17mm,left=20mm,right=20mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{xurl}
+\def\UrlBreaks{\do\/\do-}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!65!black,
+  pdftitle={Chromatic Commutation Ceilings, Exact 2N-2 Detailed-Balance Saturation, and Strict Basis Separation in Driven Quantum Markov Semigroups},
+  pdfauthor={Lluis Eriksson}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\slN}{\mathfrak{sl}_N(\mathbb{C})}
+\newcommand{\suN}{\mathfrak{su}(N)}
+\newcommand{\suThree}{\mathfrak{su}(3)}
+\newcommand{\kcb}{\kappa_{\mathrm{BE}}^{\mathrm{cb}}}
+\newcommand{\Mcoh}{M_{\mathrm{coh}}}
+\newcommand{\Rrat}{\mathcal{R}}
+\newcommand{\ub}{\_\allowbreak}
+\newcommand{\leanid}[1]{{\footnotesize\ttfamily #1}}
+
+\title{\bfseries Chromatic Commutation Ceilings, Exact $2N-2$ Detailed-Balance Saturation, and Strict Basis Separation in Driven Quantum Markov Semigroups}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 8, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+When a coherent Hamiltonian drift $\delta_{tH}(X) = i t [H, X]$ drives a finite-dimensional Gorini--Kossakowski--Sudarshan--Lindblad (GKSL) dissipator $\mathcal{L}_0$ on $M_N(\mathbb{C})$ with normal orthonormal traceless jump basis $\mathcal{E} = \{L_a\}_{a=1}^{N^2-1}$ of $\slN$, the asymptotic chiral curvature rectification ratio $\Rrat(\gamma, H)$ measures the directional asymmetry of complete Bakry--\'Emery Ricci curvature collapse under $H \mapsto -H$. Previous work established the universal qubit ceiling $\Rrat_2 \le 2$, the universal quadratic Sylvester--Cartan ceiling $\Rrat_N \le N^2 - N$, and a chiral (non-detailed-balance) $N=3$ Weyl--Heisenberg witness exceeding $2$. Three fundamental structural questions remained open: whether true dimensional growth is linear or quadratic, whether GNS detailed balance (Hermitian jump operators, compatible with complete logarithmic Sobolev inequalities) traps rectification below $2$, and whether the optimal ceiling depends strictly on the Lindblad operator basis.
+
+We answer all three questions completely via five theorems. First (\emph{Universal Chromatic Pinching Ceiling}, Theorem~\ref{thm:chromatic}), a four-line real-algebraic pinching identity proves $\Rrat(\gamma, H) \le \chi(G_{\mathcal{E}}) - 1$, where $G_{\mathcal{E}}$ is the non-commutation graph of $\mathcal{E}$, with exact spectral symmetry ($\Rrat = 1$) whenever $G_{\mathcal{E}}$ is bipartite. Covering $\mathbb{Z}_N^2 \setminus \{0\}$ by its $\psi(N) = N\prod_{p\mid N}(1+1/p)$ maximal cyclic subgroups yields the universal \emph{Dedekind--Hoffman ceiling} $\Rrat_N^{\mathrm{WH}} \le \psi(N) - 1$ for every $N \ge 2$ and arbitrary (even chiral) Weyl--Heisenberg rates (in particular $\Rrat_2 \le 2$, $\Rrat_p^{\mathrm{WH}} \le p$ for every prime $p$, $\Rrat_3^{\mathrm{WH}} \le 3$, and $\Rrat_4^{\mathrm{WH}} \le 5$). Cyclic $1$-factorization of $K_N$ plus one Cartan color yields the \emph{Vizing--Baranyai ceiling} $\Rrat_N^{\mathrm{GM,DB}} \le 2N - 2$ for every even $N \ge 2$ and $\Rrat_N^{\mathrm{GM,DB}} \le 2N$ for every odd $N \ge 3$ (with exact $\chi(G_{\mathrm{GM}}(3)) = 7$) on the GNS-detailed-balance generalized Gell-Mann basis. Second (\emph{Non-Asymptotic Book Proof}, Theorem~\ref{thm:book}), explicit finite rational rates $\gamma(X_{j,N-1}) = (j+1)^2$ and a reciprocal Cauchy-kernel Hamiltonian produce $\Mcoh = (J_{N-1} - I_{N-1}) \oplus 0_{N^2-N}$ identically without limits, proving $\Rrat_N^{\mathrm{GM,DB}} \ge N - 2 \to \infty$ under strict GNS detailed balance and CLSI. Third (\emph{Exact $2N-2$ Saturation}, Theorem~\ref{thm:2N2}), an explicit one-parameter family on the $(2N-1)$-dimensional subspace $W_0 = \operatorname{span}\{X_{j,N-1}, Y_{j,N-1}\}_{j=0}^{N-2} \oplus \mathbb{R} H_{N-1}$ converges jointly in operator norm to $(J_{2N-1} - I_{2N-1}) \oplus 0_{(N-1)^2-1}$, closing the gap completely for all even dimensions:
+\[
+  \Rrat_N^{\mathrm{GM,DB}} = 2N - 2 \;\; (\forall\, N \ge 2 \text{ even}), \qquad
+  2N - 2 \le \Rrat_N^{\mathrm{GM,DB}} \le 2N \;\; (\forall\, N \ge 3 \text{ odd}),
+\]
+and hence $\lim_{N\to\infty} \Rrat_N^{\mathrm{GM,DB}} / N = 2$.
+Fourth (\emph{Strict Basis Separation}, Theorems~\ref{thm:prime-sep} and~\ref{thm:witnesses}), for every prime power $N = p^k \ge 3$ (and every $N$ with $\psi(N) < 2N-1$), GNS-detailed-balance Gell-Mann generators strictly beat the universal ceiling of \emph{all} (even arbitrarily chiral) Weyl--Heisenberg generators: $\Rrat_{p^k}^{\mathrm{WH}} \le p^k + p^{k-1} - 1 < 2p^k - 2 \le \Rrat_{p^k}^{\mathrm{GM,DB}}$. At $N=3$, a pure-integer witness with exact $\sqrt{3}$ cancellation and shifted integer Cholesky plus diagonal-dominance certificate is verified in the Lean~4.36.0 kernel to prove $\Rrat_3^{\mathrm{GM,DB}} \ge 64629/20000 = 3.23145 > 3 \ge \Rrat_3^{\mathrm{WH}}$ (exact eigenratio $3.285942$); at $N=4$, an exact rational Schur-complement $LDL^T$ certificate proves $\Rrat_4^{\mathrm{GM,DB}} \ge 21573485749/3966270000 \approx 5.439238 > 5 \ge \Rrat_4^{\mathrm{WH}}$. Fifth (Proposition~\ref{prop:single-line}), every single-line $N=3$ Weyl--Heisenberg drive induces a $K_{2,2,2}$ active graph ($\chi = 3 \implies \Rrat \le 2$). All core theorems and certificates are formally verified by 24 standalone zero-Mathlib Lean~4.36.0 theorems and an AST-audited zero-float SymPy suite available at \url{https://github.com/lluiseriksson/chromatic-ceilings-detailed-balance-chiral-rectification} (\texttt{v1.0.0}).
+\end{abstract}
+
+\noindent\textbf{Keywords:} quantum Markov semigroups; complete Bakry--\'Emery Ricci curvature; GNS detailed balance; chiral curvature rectification; chromatic number; Hoffman--Elphick--Wocjan bound; Dedekind psi function; cyclic $1$-factorization; generalized Gell-Mann basis; Lean~4 formalization.
+
+\section{Introduction}\label{sec:intro}
+
+For a finite-dimensional Gorini--Kossakowski--Sudarshan--Lindblad (GKSL) quantum Markov semigroup \cite{Lindblad1976,GKS1976} on $M_N(\mathbb{C})$ with Heisenberg generator $\mathcal{L}_t = \delta_{tH} + \mathcal{L}_0$, combining a coherent Hamiltonian derivation $\delta_{tH}(X) = i t [H, X]$ ($H = H^* \in \suN$) and a dissipator $\mathcal{L}_0(X) = \sum_{a=1}^{N^2-1} \gamma_a \bigl(L_a^* X L_a - \frac{1}{2}\{L_a^* L_a, X\}\bigr)$ ($\gamma_a > 0$), the complete Bakry--\'Emery Ricci curvature $\kcb(\mathcal{L}_t)$ \cite{BakryEmery1985,CarlenMaas2017,DattaRouze2020,LiJungeLaRacuente2020,BrannanGaoJunge2022} controls complete gradient estimates and, under GNS detailed balance, complete logarithmic Sobolev inequalities (CLSI). In \cite{Eriksson2026QubitChiral} and \cite{Eriksson2026N3Chiral}, it was shown that reversing the coherent drive ($H \mapsto -H$) induces an asymmetric large-drive collapse of $\kcb(\delta_{\pm tH} + \mathcal{L}_0)$ quantified by the dimensionless \emph{chiral curvature rectification ratio}
+\begin{equation}\label{eq:R-def}
+  \Rrat(\gamma, H) \;:=\; \lim_{t \to +\infty}
+  \max\!\left(
+    \frac{|\kcb(\delta_{-tH} + \mathcal{L}_0)|}{|\kcb(\delta_{+tH} + \mathcal{L}_0)|},\;
+    \frac{|\kcb(\delta_{+tH} + \mathcal{L}_0)|}{|\kcb(\delta_{-tH} + \mathcal{L}_0)|}
+  \right).
+\end{equation}
+Via the Universal Hadamard--Adjoint Master Reduction \cite[Theorem~2.1]{Eriksson2026N3Chiral}, for \emph{every} $N \ge 2$ and \emph{every} orthonormal basis $\mathcal{E} = \{L_a\}_{a=1}^{N^2-1}$ of $\slN$, the $(N^2-1)N \times (N^2-1)N$ complete Bakry--\'Emery Choi pencil $(G_1, G_2^{\mathrm{coh}})$ collapses unitarily to $N$ copies of the $(N^2-1)\times(N^2-1)$ Hermitian traceless matrix
+\begin{equation}\label{eq:Mcoh-intro}
+  \Mcoh(\gamma, H) \;=\; \mathbf{S}(\ln\gamma) \circ \ad_{iH},
+  \qquad S_{a,b}(\ln\gamma) \;=\; \frac{\gamma_a - \gamma_b}{2\sqrt{\gamma_a \gamma_b}},
+\end{equation}
+yielding $\Rrat(\gamma, H) = \max\bigl(\lambda_{\max}(\Mcoh)/|\lambda_{\min}(\Mcoh)|,\, |\lambda_{\min}(\Mcoh)|/\lambda_{\max}(\Mcoh)\bigr)$ whenever $\Mcoh \neq 0$.
+
+Prior work established three foundational benchmarks: (i) the sharp qubit ceiling $\Rrat_2 = 2$ for $N=2$ \cite{Eriksson2026QubitChiral}; (ii) the universal quadratic Sylvester--Cartan inertia bound $\Rrat(\gamma, H) \le N^2 - N$ for all $N \ge 2$ (specializing to $\Rrat_3 \le 6$ and $\Rrat_4 \le 12$) \cite{Eriksson2026N3Chiral}; and (iii) a kernel-certified $N=3$ \emph{chiral} (non-detailed-balance, $\gamma_a \neq \gamma_{-a}$) Weyl--Heisenberg witness breaking the qubit barrier with $\Rrat_3^{\mathrm{WH}} \ge 9236/3965 \approx 2.3294 > 2$ \cite{Eriksson2026N3Chiral}. However, those results left three decisive structural questions wide open:
+
+\begin{enumerate}
+  \item[\textbf{Q1.}] \textbf{Linear vs.\ quadratic dimensional scaling:} Does the maximal rectification ratio $\Rrat_N$ grow quadratically like the Sylvester--Cartan ceiling $N^2 - N$, or does a sharper combinatorial invariant of the jump basis $\{L_a\}$ restrict it to linear growth $O(N)$?
+  \item[\textbf{Q2.}] \textbf{The detailed-balance / CLSI barrier:} Does imposing GNS detailed balance (Hermitian jump operators $L_a = L_a^*$, or symmetric Weyl--Heisenberg rates $\gamma_a = \gamma_{-a}$, where Brannan--Gao--Junge CLSI holds) confine $\Rrat$ to the qubit ceiling $\Rrat \le 2$, or can GNS-detailed-balance semigroups achieve unbounded rectification as $N \to \infty$?
+  \item[\textbf{Q3.}] \textbf{Basis universality vs.\ strict basis separation:} At fixed Hilbert-space dimension $N$, do Schwinger's unitary Weyl--Heisenberg basis $\{W_a^{(N)}\}$ \cite{Schwinger1960} and the Hermitian generalized Gell-Mann basis $\{E_a^{(N)}\}$ share the same optimal rectification ceiling, or does operator commutation geometry create a strict gap between bases?
+\end{enumerate}
+
+\paragraph{Overview of Main Results.}
+In this paper we completely resolve \textbf{Q1}, \textbf{Q2}, and \textbf{Q3} by connecting quantum Bakry--\'Emery curvature rectification to spectral graph coloring (Hoffman's ratio bound \cite{Hoffman1970} and Elphick--Wocjan's pinching method \cite{ElphickWocjan2017}), elementary arithmetic of the Dedekind $\psi$ function \cite{HardyWright2008}, cyclic $1$-factorizations of complete graphs \cite{Vizing1964,Baranyai1975,Soifer2009}, and explicit reciprocal Cauchy-kernel Hamiltonians on $\suN$:
+\begin{itemize}
+  \item \textbf{Theorem~\ref{thm:chromatic} (Universal Chromatic Pinching Ceiling \& Bipartite Obstruction):} For every normal orthonormal basis $\mathcal{E}$ of $\slN$ with non-commutation graph $G_{\mathcal{E}}$, a four-line real-algebraic pinching identity proves $\Rrat(\gamma, H) \le \chi(G_{\mathcal{E}}) - 1$ (and $\Rrat = 1$ whenever $G_{\mathcal{E}}$ is bipartite). This yields the \emph{Dedekind--Hoffman ceiling} $\Rrat_N^{\mathrm{WH}} \le \psi(N) - 1$ for \emph{all} (even arbitrarily chiral) Weyl--Heisenberg semigroups (Corollary~\ref{cor:wh-dedekind}, slashing $\Rrat_3^{\mathrm{WH}} \le 6$ to $3$ and $\Rrat_4^{\mathrm{WH}} \le 12$ to $5$, and recovering $\Rrat_2 \le 2$ in one line) and the \emph{Vizing--Baranyai ceiling} $\Rrat_N^{\mathrm{GM,DB}} \le 2N - 2$ (even $N$) and $\le 2N$ (odd $N$) for generalized Gell-Mann semigroups (Corollary~\ref{cor:gm-vizing}), answering \textbf{Q1} with linear $O(N)$ ceilings on both canonical bases.
+  \item \textbf{Theorem~\ref{thm:book} (Non-Asymptotic Book Proof of Unbounded GNS-DB Rectification):} For every $N \ge 4$, finite rational rates $\gamma(X_{j,N-1}) = (j+1)^2$, $\gamma_{\mathrm{ext}} \equiv 1$, and a purely imaginary skew-symmetric reciprocal-kernel Hamiltonian produce $\Mcoh = (J_{N-1} - I_{N-1}) \oplus 0_{N^2-N}$ \emph{identically} (no asymptotic limits), proving $\Rrat_N^{\mathrm{GM,DB}} \ge N - 2 \to \infty$ under strict GNS detailed balance and CLSI---completely refuting any universal detailed-balance cap at $2$ (\textbf{Q2}).
+  \item \textbf{Theorem~\ref{thm:2N2} (Exact $2N-2$ Saturation \& Complete Solution for All Even $N$):} Lifting the reciprocal kernel onto the $(2N-1)$-dimensional subspace $W_0 = \operatorname{span}\{X_{j,N-1}, Y_{j,N-1}\}_{j=0}^{N-2} \oplus \mathbb{R} H_{N-1}$ produces a joint operator-norm limit $\Mcoh(\gamma_{\varepsilon,\Gamma}, H_{\varepsilon,\Gamma}) \to (J_{2N-1} - I_{2N-1}) \oplus 0_{(N-1)^2-1}$ as $(\varepsilon, \Gamma^{-1}) \to (0^+, 0^+)$, closing the upper and lower bounds \emph{with zero gap} for every even $N \ge 2$: $\Rrat_N^{\mathrm{GM,DB}} = 2N - 2$ (even $N$), $2N - 2 \le \Rrat_N^{\mathrm{GM,DB}} \le 2N$ (odd $N$), and $\lim_{N\to\infty} \Rrat_N^{\mathrm{GM,DB}} / N = 2$.
+  \item \textbf{Theorems~\ref{thm:prime-sep} and~\ref{thm:witnesses} (Strict Basis Separation Across All Prime Powers \& Kernel-Certified Witnesses):} For every prime power $N = p^k \ge 3$ (and every composite $N$ with $\psi(N) < 2N-1$, such as $N=10$), GNS-detailed-balance Gell-Mann generators strictly outperform the universal ceiling of \emph{all} chiral Weyl--Heisenberg generators (\textbf{Q3}): $\Rrat_{p^k}^{\mathrm{WH}} \le p^k + p^{k-1} - 1 < 2p^k - 2 \le \Rrat_{p^k}^{\mathrm{GM,DB}}$. We certify this separation non-asymptotically at $N=3$ inside the Lean~4.36.0 kernel ($\Rrat_3^{\mathrm{GM,DB}} \ge 64629/20000 = 3.23145 > 3 \ge \Rrat_3^{\mathrm{WH}}$) and at $N=4$ via an exact rational Schur-complement $LDL^T$ certificate ($\Rrat_4^{\mathrm{GM,DB}} \ge 21573485749/3966270000 \approx 5.439238 > 5 \ge \Rrat_4^{\mathrm{WH}}$).
+  \item \textbf{Proposition~\ref{prop:single-line} ($N=3$ Single-Line Weyl--Heisenberg Obstruction):} Every single-line $N=3$ Weyl--Heisenberg Hamiltonian restricts the active non-commutation graph to the complete tripartite graph $K_{2,2,2}$ ($\chi = 3$), forcing $\Rrat \le 2$ and sharpening the open detailed-balance Weyl--Heisenberg problem (Conjecture~7.3 of \cite{Eriksson2026N3Chiral}).
+\end{itemize}
+
+\section{Preliminaries: Driven GKSL Semigroups, GNS Detailed Balance, and Non-Commutation Graphs}\label{sec:prelim}
+
+Throughout, let $N \ge 2$, let $\suN := \{H \in M_N(\mathbb{C}) : H^* = H,\, \Tr(H) = 0\}$ denote the real vector space of traceless Hermitian Hamiltonians, and equip $M_N(\mathbb{C})$ with the Hilbert--Schmidt inner product $\langle A, B\rangle_{\mathrm{HS}} := \Tr(A^* B)$ (or its normalized counterpart $\langle A, B\rangle := \frac{1}{N}\Tr(A^* B)$; rescaling an orthonormal basis $E_a \mapsto L_a = \sqrt{N} E_a$ rescales rates $\gamma_a \mapsto \gamma_a/N$ and leaves the hyperbolic kernel $S_{a,b}(\ln\gamma)$, the matrix $\Mcoh$, and the dimensionless ratio $\Rrat$ identically invariant).
+
+\begin{definition}[Driven GKSL Generator and Hadamard--Adjoint Matrix]\label{def:gksl}
+Let $\mathcal{E} = \{L_a\}_{a=1}^{d}$ ($d = N^2 - 1$) be an orthonormal basis of $\slN$ under $\langle\cdot,\cdot\rangle$, let $\gamma = (\gamma_1,\dots,\gamma_d) \in \mathbb{R}_{>0}^d$, and let $H \in \suN$. Consider the driven GKSL Heisenberg generator
+\begin{equation}\label{eq:gksl}
+  \mathcal{L}_t(X) \;=\; \delta_{tH}(X) + \mathcal{L}_0(X), \qquad
+  \delta_{tH}(X) = i t [H, X], \qquad
+  \mathcal{L}_0(X) = \sum_{a=1}^{d} \gamma_a \Bigl(L_a^* X L_a - \tfrac{1}{2}\{L_a^* L_a, X\}\Bigr).
+\end{equation}
+Define the $d\times d$ column-action adjoint matrix $T(H)$ with entries $T_{a,b}(H) := \langle L_a, [iH, L_b]\rangle$ (so $[iH, L_b] = \sum_{a=1}^{d} T_{a,b}(H) L_a$ and $T(H)^* = -T(H)$), the skew-symmetric hyperbolic rate kernel
+\begin{equation}\label{eq:S-def}
+  S_{a,b}(\ln\gamma) \;:=\; \frac{\gamma_a - \gamma_b}{2\sqrt{\gamma_a \gamma_b}}
+  \;=\; \sinh\!\left(\tfrac{1}{2}\ln\frac{\gamma_a}{\gamma_b}\right),
+\end{equation}
+and the Hermitian traceless Hadamard--Adjoint matrix
+\begin{equation}\label{eq:Mcoh-def}
+  \Mcoh(\gamma, H) \;:=\; \mathbf{S}(\ln\gamma) \circ T(H), \qquad
+  \bigl(\Mcoh(\gamma, H)\bigr)_{a,b} \;=\; S_{a,b}(\ln\gamma)\, T_{a,b}(H).
+\end{equation}
+\end{definition}
+
+\begin{remark}[Sign Convention and Exact Choi Pencil Equivalence]\label{rem:sign}
+By \cite[Theorem~2.1]{Eriksson2026N3Chiral}, the $(N^2-1)N \times (N^2-1)N$ derivation operator $\mathcal{D}_{a,p} = \sqrt{\gamma_a}[L_a, L_p]$ is unconditionally invertible, $G_1 = \frac{1}{2}\mathcal{D}^*\mathcal{D} > 0$, and the coherent Choi matrix for $\delta_{-H}$ satisfies $G_2^{\mathrm{coh}}(\delta_{-H}) = \frac{1}{2}\mathcal{D}^*(\Mcoh(\gamma, H) \otimes I_N)\mathcal{D}$ (because the row-action matrix $\alpha_{a,b} = \langle L_b, [iH, L_a]\rangle$ of \cite{Eriksson2026N3Chiral} satisfies $\alpha_{a,b} = T_{b,a} = -\overline{T_{a,b}}$, which for real skew-symmetric $T$ equals $-T_{a,b}$, differing solely by $H \mapsto -H$). Consequently, whenever $\Mcoh(\gamma, H) \neq 0$,
+\begin{equation}\label{eq:R-formula}
+  \Rrat(\gamma, H) \;=\; \max\!\left(\frac{\lambda_{\max}(\Mcoh)}{|\lambda_{\min}(\Mcoh)|},\; \frac{|\lambda_{\min}(\Mcoh)|}{\lambda_{\max}(\Mcoh)}\right),
+\end{equation}
+which is invariant under $\Mcoh \mapsto -\Mcoh$ and positive scaling $\Mcoh \mapsto c\,\Mcoh$ ($c > 0$). We independently verify this full $24\times 24$ Choi pencil identity directly from $\mathcal{L}_0$ on our $N=3$ witness in Section~\ref{sec:verif}.
+\end{remark}
+
+\begin{proposition}[Strict GNS Detailed Balance and Ergodicity for Hermitian Jump Bases]\label{prop:gns-db}
+Suppose every basis operator $L_a \in \mathcal{E}$ is Hermitian ($L_a^* = L_a$) and $\gamma \in \mathbb{R}_{>0}^{N^2-1}$. Then:
+\begin{enumerate}
+  \item $\mathcal{L}_0(X) = -\frac{1}{2}\sum_{a=1}^{N^2-1} \gamma_a [L_a, [L_a, X]]$ is unital ($\mathcal{L}_0(I_N) = 0$) and strictly self-adjoint with respect to the tracial GNS inner product $\langle X, Y\rangle = \frac{1}{N}\Tr(X^* Y)$ (i.e., satisfies GNS detailed balance with respect to the maximally mixed state $\sigma = I_N / N$).
+  \item $\ker(\mathcal{L}_0) = \mathbb{C} I_N$ (ergodicity), so $\mathcal{L}_0$ satisfies a strictly positive complete logarithmic Sobolev inequality (CLSI) on $M_N(\mathbb{C})$ \cite{CarlenMaas2017,BrannanGaoJunge2022}.
+  \item The matrix $T(H)$ is real skew-symmetric ($T_{a,b}(H) = \langle L_a, [iH, L_b]\rangle \in \mathbb{R}$, $T_{b,a} = -T_{a,b}$) and $\Mcoh(\gamma, H)$ is real symmetric with zero diagonal.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For Hermitian $L_a$, $L_a^* X L_a - \frac{1}{2}\{L_a^2, X\} = -\frac{1}{2}[L_a, [L_a, X]]$, giving
+\[
+  \langle X, \mathcal{L}_0(Y)\rangle = -\tfrac{1}{2}\sum_{a=1}^{N^2-1} \gamma_a \langle [L_a, X], [L_a, Y]\rangle = \langle \mathcal{L}_0(X), Y\rangle,
+\]
+which proves unitality and GNS detailed balance. If $\mathcal{L}_0(X) = 0$, then $\sum_a \gamma_a \|[L_a, X]\|_{\mathrm{HS}}^2 = 0$; since $\gamma_a > 0$ and $\{L_a\}$ spans $\slN$, $X$ commutes with all of $M_N(\mathbb{C})$, forcing $X \in \mathbb{C} I_N$. Ergodicity and finite-dimensional GNS detailed balance imply strictly positive CLSI \cite{BrannanGaoJunge2022}. Finally, $[iH, L_b]^* = -i[L_b, H] = [iH, L_b]$ is Hermitian, so $T_{a,b}(H) = \langle L_a, [iH, L_b]\rangle \in \mathbb{R}$, and $S_{a,b}, T_{a,b}$ are both real skew-symmetric, making $\Mcoh = \mathbf{S}\circ T$ real symmetric with zero diagonal.
+\end{proof}
+
+We work with two canonical orthonormal bases of $\slN$:
+\begin{enumerate}
+  \item \textbf{Schwinger's Weyl--Heisenberg unitary basis} $\mathcal{E}_{\mathrm{WH}}(N) = \{W_{a_1,a_2} : (a_1,a_2) \in \mathbb{Z}_N^2 \setminus \{(0,0)\}\}$ \cite{Schwinger1960}, where $W_{a_1,a_2} = X_N^{a_1} Z_N^{a_2}$ ($X_N|j\rangle = |j+1\bmod N\rangle$, $Z_N|j\rangle = \omega_N^j|j\rangle$, $\omega_N = e^{2\pi i/N}$), orthonormal under $\frac{1}{N}\Tr(A^*B)$. Detailed balance holds iff $\gamma_{a} = \gamma_{-a}$ for all $a$; arbitrary $\gamma \in \mathbb{R}_{>0}^{N^2-1}$ allows chiral rates. Denote its global supremum over all $(\gamma, H)$ by $\Rrat_N^{\mathrm{WH}} := \sup_{\gamma, H} \Rrat(\mathcal{E}_{\mathrm{WH}}(N), \gamma, H)$.
+  \item \textbf{Generalized Gell-Mann Hermitian basis} $\mathcal{E}_{\mathrm{GM}}(N)$ orthonormal under $\Tr(A^*B)$, consisting of
+  \begin{align}
+    X_{j,k} &= \tfrac{1}{\sqrt{2}}\bigl(|j\rangle\langle k| + |k\rangle\langle j|\bigr), \qquad
+    Y_{j,k} = \tfrac{1}{\sqrt{2}}\bigl(-i|j\rangle\langle k| + i|k\rangle\langle j|\bigr)
+    \quad (0 \le j < k \le N-1), \label{eq:gm-xy}\\
+    H_m &= \tfrac{1}{\sqrt{m(m+1)}}\diag(\underbrace{1,\dots,1}_{m},-m,0,\dots,0)
+    \quad (1 \le m \le N-1). \label{eq:gm-h}
+  \end{align}
+  By Proposition~\ref{prop:gns-db}, every $\gamma \in \mathbb{R}_{>0}^{N^2-1}$ defines a GNS-detailed-balance, CLSI-admissible generator; denote its supremum by $\Rrat_N^{\mathrm{GM,DB}} := \sup_{\gamma, H} \Rrat(\mathcal{E}_{\mathrm{GM}}(N), \gamma, H)$.
+\end{enumerate}
+
+The key structural link between operator algebra and graph coloring is an elementary consequence of trace cyclicity and Fuglede's theorem \cite{Fuglede1950}.
+
+\begin{lemma}[Non-Commutation Support Sparsity]\label{lem:support}
+Let $\mathcal{E} = \{L_a\}_{a=1}^{N^2-1}$ be an orthonormal basis of $\slN$ whose elements are normal ($[L_a, L_a^*] = 0$; in particular, any Hermitian or unitary basis). Define its \emph{non-commutation graph} $G_{\mathcal{E}} = (V, E)$ on $V = \{1,\dots,N^2-1\}$ by $\{a, b\} \in E \iff [L_a, L_b] \neq 0$. Then for every $H \in \suN$ and every $\gamma \in \mathbb{R}_{>0}^{N^2-1}$:
+\begin{equation}\label{eq:cyclicity-vanish}
+  [L_a, L_b] = 0 \implies \bigl(\Mcoh(\gamma, H)\bigr)_{a,b} = 0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By cyclicity of the trace,
+\[
+  T_{a,b}(H) \;=\; \frac{i}{N}\Tr\!\bigl(L_a^*(H L_b - L_b H)\bigr) \;=\; \frac{i}{N}\Tr\!\bigl(H\,[L_b, L_a^*]\bigr).
+\]
+Because $L_a$ is normal, Fuglede's theorem \cite{Fuglede1950} (elementary in finite dimensions, and immediate without it for Hermitian $L_a^* = L_a$ or Weyl--Heisenberg $W_a^* = \omega_N^{a_1 a_2} W_{-a}$) ensures $[L_a, L_b] = 0 \iff [L_a^*, L_b] = 0$. Hence $T_{a,b}(H) = 0$ and $(\Mcoh)_{a,b} = S_{a,b} T_{a,b} = 0$.
+\end{proof}
+
+\section{Universal Chromatic Pinching Ceiling and Basis Graph Bounds}\label{sec:chromatic}
+
+Lemma~\ref{lem:support} implies that for every normal basis $\mathcal{E}$, the nonzero pattern of $\Mcoh(\gamma, H)$ is always a subgraph of $G_{\mathcal{E}}$. We now derive a sharp universal upper bound on $\Rrat(\gamma, H)$ in terms of the chromatic number $\chi(G_{\mathcal{E}})$, generalizing Hoffman's ratio bound \cite{Hoffman1970} and Elphick--Wocjan's spectral pinching argument \cite{ElphickWocjan2017} through a four-line real-algebraic identity that avoids complex roots of unity entirely.
+
+\begin{theorem}[Universal Chromatic Pinching Ceiling and Bipartite Obstruction]\label{thm:chromatic}
+Let $M \in M_d(\mathbb{C})$ be any nonzero Hermitian matrix supported on the edges of a simple graph $G = (\{1,\dots,d\}, E)$ (meaning $M_{a,b} = 0$ whenever $\{a, b\} \notin E$; in particular $M_{a,a} = 0$). Suppose $G$ admits a proper $c$-coloring $\mathrm{col} : \{1,\dots,d\} \to \{0,\dots,c-1\}$ ($c \ge 2$). Then:
+\begin{enumerate}
+  \item \textbf{Chromatic Pinching Ceiling:} For every vector $v \in \mathbb{C}^d$, letting $P_r$ denote the coordinate orthogonal projector onto color class $C_r := \{i : \mathrm{col}(i) = r\}$ and setting $w_r := v - c P_r v$, one has the exact identities
+  \begin{equation}\label{eq:pinching-ids}
+    \sum_{r=0}^{c-1} \|w_r\|_2^2 \;=\; c(c-1)\|v\|_2^2, \qquad
+    \sum_{r=0}^{c-1} \langle w_r, M w_r\rangle \;=\; -c\,\langle v, M v\rangle.
+  \end{equation}
+  Consequently,
+  \begin{equation}\label{eq:chromatic-ceiling}
+    \lambda_{\max}(M) \;\le\; (c-1)\,|\lambda_{\min}(M)|, \qquad
+    |\lambda_{\min}(M)| \;\le\; (c-1)\,\lambda_{\max}(M), \qquad
+    \Rrat(M) \;\le\; \chi(G) - 1.
+  \end{equation}
+  \item \textbf{Bipartite Obstruction ($c = 2$):} If $G$ is bipartite, the diagonal unitary involution $(U v)_i := (-1)^{\mathrm{col}(i)} v_i$ satisfies $U M U = -M$, so the spectrum of $M$ is exactly $\pm$-symmetric and $\Rrat(M) = 1$.
+  \item \textbf{Application to Driven GKSL Semigroups:} For every normal orthonormal basis $\mathcal{E}$ of $\slN$, every $\gamma \in \mathbb{R}_{>0}^{N^2-1}$, and every $H \in \suN$ with $\Mcoh(\gamma, H) \neq 0$, letting $G_{\mathcal{E}}(\gamma, H) \subseteq G_{\mathcal{E}}$ be the active support graph ($\{a,b\}$ active iff $(\Mcoh)_{a,b} \neq 0$),
+  \begin{equation}\label{eq:gksl-chromatic}
+    \Rrat(\gamma, H) \;\le\; \chi\bigl(G_{\mathcal{E}}(\gamma, H)\bigr) - 1 \;\le\; \chi(G_{\mathcal{E}}) - 1.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because $\{C_r\}_{r=0}^{c-1}$ partitions $\{1,\dots,d\}$, we have $\sum_{r=0}^{c-1} P_r = I_d$, $P_r^* = P_r$, $P_r^2 = P_r$, and $P_r M P_r = 0$ (since $M_{a,b} = 0$ whenever $\mathrm{col}(a) = \mathrm{col}(b)$). Therefore:
+\begin{align*}
+  \sum_{r=0}^{c-1} \|v - c P_r v\|_2^2
+  &= \sum_{r=0}^{c-1} \Bigl(\|v\|_2^2 - 2c\,\langle v, P_r v\rangle + c^2 \langle v, P_r v\rangle\Bigr) \\
+  &= c\|v\|_2^2 + (c^2 - 2c)\|v\|_2^2 \;=\; c(c-1)\|v\|_2^2, \\
+  \sum_{r=0}^{c-1} \langle v - c P_r v, M(v - c P_r v)\rangle
+  &= \sum_{r=0}^{c-1} \Bigl(\langle v, M v\rangle - c\langle P_r v, M v\rangle - c\langle v, M P_r v\rangle\Bigr)
+     + c^2 \sum_{r=0}^{c-1}\langle v, P_r M P_r v\rangle \\
+  &= c\langle v, M v\rangle - c\langle v, M v\rangle - c\langle v, M v\rangle + 0 \;=\; -c\,\langle v, M v\rangle.
+\end{align*}
+This establishes~\eqref{eq:pinching-ids} (machine-checked over $\mathbb{Z}$ for all $d, c$ in Lean~4 Theorems~\leanid{chromatic\ub pinching\ub norm\ub sum} and~\leanid{chromatic\ub pinching\ub quad\ub sum}). Now let $\mu := |\lambda_{\min}(M)| = -\lambda_{\min}(M) > 0$, so $\langle w, M w\rangle + \mu\|w\|_2^2 \ge 0$ for every $w \in \mathbb{C}^d$. Summing this inequality over $w = w_r$ ($r = 0,\dots,c-1$) and applying~\eqref{eq:pinching-ids} yields
+\[
+  0 \;\le\; \sum_{r=0}^{c-1}\bigl(\langle w_r, M w_r\rangle + \mu\|w_r\|_2^2\bigr)
+  \;=\; -c\langle v, M v\rangle + \mu c(c-1)\|v\|_2^2.
+\]
+Dividing by $c > 0$ gives $\langle v, M v\rangle \le (c-1)\mu\|v\|_2^2$ for all $v \in \mathbb{C}^d$ (Lean~4 Theorem~\leanid{chromatic\ub pinching\ub ceiling}), hence $\lambda_{\max}(M) \le (c-1)|\lambda_{\min}(M)|$. Applying the same bound to $-M$ yields $|\lambda_{\min}(M)| \le (c-1)\lambda_{\max}(M)$; minimizing over $c \ge \chi(G)$ establishes~\eqref{eq:chromatic-ceiling}. For $c=2$, $U_{ii} = (-1)^{\mathrm{col}(i)}$ gives $(UMU)_{a,b} = (-1)^{\mathrm{col}(a)+\mathrm{col}(b)} M_{a,b} = -M_{a,b}$ whenever $M_{a,b} \neq 0$, proving Part~2 (Lean~4 Theorems~\leanid{bipartite\ub norm\ub preserved} and~\leanid{bipartite\ub quad\ub negated}). Part~3 follows immediately from Lemma~\ref{lem:support}.
+\end{proof}
+
+We now evaluate $\chi(G_{\mathcal{E}})$ explicitly for both canonical operator bases across all dimensions $N \ge 2$.
+
+\begin{corollary}[Dedekind--Hoffman Ceiling for Weyl--Heisenberg Semigroups, All $N \ge 2$]\label{cor:wh-dedekind}
+Let $\psi(N) := N \prod_{p \mid N} (1 + 1/p)$ denote the Dedekind psi function \cite{HardyWright2008}. For every integer $N \ge 2$, the Weyl--Heisenberg non-commutation graph $G_{\mathrm{WH}}(N)$ admits a proper $\psi(N)$-coloring by maximal cyclic subgroups of $\mathbb{Z}_N^2$, and therefore \emph{every} (arbitrarily chiral or detailed-balance) $N$-dimensional Weyl--Heisenberg GKSL semigroup obeys
+\begin{equation}\label{eq:wh-dedekind}
+  \Rrat_N^{\mathrm{WH}} \;\le\; \psi(N) - 1.
+\end{equation}
+In particular:
+\begin{enumerate}
+  \item For $N = 2$, $\psi(2) = 3 \implies \Rrat_2^{\mathrm{WH}} \le 2$ (recovering the sharp qubit ceiling of \cite{Eriksson2026QubitChiral} in one line).
+  \item For every prime $p$, $\psi(p) = p + 1 \implies \Rrat_p^{\mathrm{WH}} \le p$ (e.g., $\Rrat_3^{\mathrm{WH}} \le 3$, halving the Sylvester--Cartan bound $6$ of \cite{Eriksson2026N3Chiral}; $\Rrat_5^{\mathrm{WH}} \le 5$; $\Rrat_7^{\mathrm{WH}} \le 7$).
+  \item For every prime power $N = p^k$ ($k \ge 1$), $\psi(p^k) = p^k + p^{k-1} \implies \Rrat_{p^k}^{\mathrm{WH}} \le p^k + p^{k-1} - 1$ (e.g., $\Rrat_4^{\mathrm{WH}} \le 5$, improving the Sylvester--Cartan bound $12$ by more than a factor of two).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Two Weyl--Heisenberg operators $W_{a_1,a_2}$ and $W_{b_1,b_2}$ commute if and only if their symplectic pairing vanishes modulo $N$: $\langle a, b\rangle_{\mathrm{sp}} := a_1 b_2 - a_2 b_1 \equiv 0 \pmod N$. For any generator $u = (u_1, u_2) \in \mathbb{Z}_N^2$ with $\gcd(u_1, u_2, N) = 1$, every pair of multiples $k u, \ell u$ in the cyclic subgroup $\langle u\rangle \le \mathbb{Z}_N^2$ satisfies $(k u_1)(\ell u_2) - (k u_2)(\ell u_1) = 0 \equiv 0 \pmod N$ (Lean~4 Theorem~\leanid{wh\ub cyclic\ub subgroup\ub commutes}), so $\langle u\rangle \setminus \{0\}$ is an independent set of $G_{\mathrm{WH}}(N)$.
+
+We claim that the maximal cyclic subgroups of order $N$ in $\mathbb{Z}_N^2$ cover all of $\mathbb{Z}_N^2 \setminus \{0\}$ and that their exact number is $\psi(N)$. By the Chinese Remainder Theorem, $\mathbb{Z}_N^2 \cong \prod_{p^k \| N} \mathbb{Z}_{p^k}^2$, and a subgroup of order $N$ is a direct product of cyclic subgroups of order $p^k$ in $\mathbb{Z}_{p^k}^2$. For a prime power $p^k$:
+\begin{itemize}
+  \item Every nonzero $a = (a_1, a_2) \in \mathbb{Z}_{p^k}^2$ has $a = p^r u$ for some $0 \le r < k$ and primitive $u$ with $p \nmid \gcd(u_1, u_2)$, hence $a \in \langle u\rangle$, proving complete coverage of $\mathbb{Z}_{p^k}^2 \setminus \{0\}$.
+  \item The primitive vectors $u \in \mathbb{Z}_{p^k}^2$ (those not in $p\mathbb{Z}_{p^k}^2$) number $p^{2k} - p^{2k-2} = p^{2k-2}(p^2-1)$, while each cyclic subgroup of order $p^k$ contains $\varphi(p^k) = p^{k-1}(p-1)$ primitive generators. Hence the number of distinct maximal cyclic subgroups of $\mathbb{Z}_{p^k}^2$ is
+  \[
+    \frac{p^{2k-2}(p^2-1)}{p^{k-1}(p-1)} \;=\; p^{k-1}(p+1) \;=\; p^k\left(1 + \frac{1}{p}\right).
+  \]
+\end{itemize}
+By multiplicativity across prime powers, $\mathbb{Z}_N^2 \setminus \{0\}$ is covered by exactly $\prod_{p^k \| N} p^k(1+1/p) = \psi(N)$ independent sets of $G_{\mathrm{WH}}(N)$. Assigning each element of $\mathbb{Z}_N^2 \setminus \{0\}$ to one maximal cyclic subgroup containing it partitions $G_{\mathrm{WH}}(N)$ into at most $\psi(N)$ independent sets, so $\chi(G_{\mathrm{WH}}(N)) \le \psi(N)$ (verified explicitly in Lean~4 for $N=3, 4$ in Theorems~\leanid{wh3\ub four\ub coloring\ub valid} and~\leanid{wh4\ub six\ub coloring\ub valid}, and in SymPy for $N=2,\dots,9$). Applying Theorem~\ref{thm:chromatic} yields~\eqref{eq:wh-dedekind}.
+\end{proof}
+
+\begin{corollary}[Vizing--Baranyai Ceiling for Generalized Gell-Mann Semigroups, All $N \ge 2$]\label{cor:gm-vizing}
+Let $G_{\mathrm{GM}}(N)$ be the non-commutation graph of the generalized Gell-Mann basis $\mathcal{E}_{\mathrm{GM}}(N)$ in~\eqref{eq:gm-xy}--\eqref{eq:gm-h}. Then:
+\begin{equation}\label{eq:gm-chi}
+  \chi\bigl(G_{\mathrm{GM}}(N)\bigr) \;\le\;
+  \begin{cases}
+    2N - 1 & \text{if } N \ge 2 \text{ is even},\\
+    2N + 1 & \text{if } N \ge 3 \text{ is odd},
+  \end{cases}
+\end{equation}
+with exact equality $\chi(G_{\mathrm{GM}}(3)) = 7$ at $N=3$. Consequently, every GNS-detailed-balance generalized Gell-Mann GKSL semigroup satisfies
+\begin{equation}\label{eq:gm-ceiling}
+  \Rrat_N^{\mathrm{GM,DB}} \;\le\;
+  \begin{cases}
+    2N - 2 & \text{if } N \ge 2 \text{ is even},\\
+    2N     & \text{if } N \ge 3 \text{ is odd}.
+  \end{cases}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Two off-diagonal operators $X_{j_1,k_1}$ and $X_{j_2,k_2}$ (or $Y_{j_1,k_1}$ and $Y_{j_2,k_2}$) supported on vertex-disjoint pairs $\{j_1,k_1\} \cap \{j_2,k_2\} = \emptyset$ act on orthogonal $2$-dimensional subspaces of $\mathbb{C}^N$ and therefore commute identically: $[X_{j_1,k_1}, X_{j_2,k_2}] = 0$ and $[Y_{j_1,k_1}, Y_{j_2,k_2}] = 0$. Moreover, all $N-1$ Cartan operators $\{H_1,\dots,H_{N-1}\}$ are diagonal and therefore pairwise commute, forming a single independent set of $G_{\mathrm{GM}}(N)$.
+
+Let $\chi'(K_N)$ be the edge chromatic number of the complete graph $K_N$ on vertices $\{0,\dots,N-1\}$. By the classical cyclic $1$-factorization of complete graphs \cite{Vizing1964,Baranyai1975,Soifer2009}:
+\begin{itemize}
+  \item For even $N = 2m$ ($m \ge 1$), coloring edge $\{j, 2m-1\}$ ($0 \le j < 2m-1$) with $(2j) \bmod (2m-1)$ and edge $\{j, k\}$ ($0 \le j < k < 2m-1$) with $(j+k) \bmod (2m-1)$ partitions $E(K_{2m})$ into $\chi'(K_{2m}) = 2m - 1 = N - 1$ disjoint matchings (verified parametrically for \emph{all} $m \ge 1$ in Lean~4 Theorem~\leanid{kn\ub even\ub one\ub factorization\ub valid}).
+  \item For odd $N = 2m+1$ ($m \ge 1$), coloring every edge $\{j, k\}$ ($0 \le j < k < N$) with $(j+k) \bmod N$ partitions $E(K_N)$ into $\chi'(K_N) = N$ disjoint matchings.
+\end{itemize}
+Assigning colors $\{0,\dots,\chi'(K_N)-1\}$ to $\{X_{j,k}\}$, colors $\{\chi'(K_N),\dots,2\chi'(K_N)-1\}$ to $\{Y_{j,k}\}$, and one final color $2\chi'(K_N)$ to $\{H_1,\dots,H_{N-1}\}$ produces a valid $(2\chi'(K_N)+1)$-coloring of $G_{\mathrm{GM}}(N)$, proving~\eqref{eq:gm-chi}. At $N=3$, $\{\lambda_1,\dots,\lambda_7\}$ pairwise fail to commute (forming a $K_7$ clique) while $[\lambda_8, \lambda_3] = 0$, proving $\chi(G_{\mathrm{GM}}(3)) = 7$ identically (Lean~4 Theorem~\leanid{gm3\ub chromatic\ub number\ub seven}). Applying Theorem~\ref{thm:chromatic} yields~\eqref{eq:gm-ceiling}.
+\end{proof}
+
+\begin{remark}[Sharpness of Chromatic Bounds vs.\ Sylvester--Cartan Inertia]
+Corollaries~\ref{cor:wh-dedekind} and~\ref{cor:gm-vizing} replace the universal quadratic Sylvester--Cartan bound $N^2 - N$ of \cite{Eriksson2026N3Chiral} by linear $O(N)$ ceilings on Gell-Mann ($\le 2N$) and nearly linear $O(N\log\log N)$ ceilings on Weyl--Heisenberg ($\le \psi(N)-1$). Remarkably, in Theorem~\ref{thm:2N2} we prove that the Vizing--Baranyai ceiling $2N-2$ is \emph{exact} for every even $N \ge 2$.
+\end{remark}
+
+\section{Non-Asymptotic Book Proof of Unbounded Detailed-Balance Rectification}\label{sec:book}
+
+Before proving the sharp asymptotic $2N-2$ saturation theorem, we present an elementary, completely non-asymptotic \emph{Book proof} showing that GNS-detailed-balance (CLSI-admissible) generalized Gell-Mann semigroups achieve arbitrarily large exact rectification $\Rrat = N - 2 \to \infty$ with finite rational parameters and zero limiting approximations.
+
+\begin{theorem}[Non-Asymptotic Reciprocal-Kernel Saturation, $\Rrat = N - 2$]\label{thm:book}
+Let $N \ge 4$, and equip the Hermitian generalized Gell-Mann basis $\mathcal{E}_{\mathrm{GM}}(N)$ with the strictly positive integer jump rates
+\begin{equation}\label{eq:book-rates}
+  \gamma(X_{j,N-1}) \;=\; (j+1)^2 \quad (0 \le j \le N-2), \qquad
+  \gamma(E_a) \;=\; 1 \quad \text{for all remaining } E_a \in \mathcal{E}_{\mathrm{GM}}(N).
+\end{equation}
+Define the traceless Hermitian (purely imaginary skew-symmetric) Hamiltonian $H = -i(A \oplus 0_1) \in \suN$, where $A \in \mathbb{Q}^{(N-1)\times(N-1)}$ is the skew-symmetric reciprocal Cauchy matrix
+\begin{equation}\label{eq:book-A}
+  A_{k,j} \;:=\;
+  \begin{cases}
+    \dfrac{2(j+1)(k+1)}{(k+1)^2 - (j+1)^2} & \text{if } k \neq j,\\[0.7em]
+    0 & \text{if } k = j
+  \end{cases}
+  \qquad (0 \le j, k \le N-2).
+\end{equation}
+Then the driven GKSL generator $\mathcal{L}_t = \delta_{tH} + \mathcal{L}_0$ satisfies GNS detailed balance and CLSI (Proposition~\ref{prop:gns-db}), and its exact $(N^2-1)\times(N^2-1)$ Hadamard--Adjoint matrix is identically
+\begin{equation}\label{eq:book-M}
+  \Mcoh(\gamma, H) \;=\; \bigl(J_{N-1} - I_{N-1}\bigr) \oplus 0_{N^2 - N},
+\end{equation}
+where $J_{m}$ is the $m\times m$ all-ones matrix. Its exact spectrum is $\{(N-2)^1,\, (-1)^{N-2},\, 0^{N^2-N}\}$, and hence
+\begin{equation}\label{eq:book-R}
+  \Rrat(\gamma, H) \;=\; N - 2 \qquad (\forall\, N \ge 4).
+\end{equation}
+In particular, $\Rrat_N^{\mathrm{GM,DB}} \ge N - 2 \to \infty$ as $N \to \infty$ (already breaking the qubit ceiling $2$ non-asymptotically at $N = 5$ with $\Rrat = 3$).
+\end{theorem}
+
+\begin{proof}
+Since $A$ is real and skew-symmetric ($A^T = -A$), $iH = A \oplus 0_1$ is real skew-symmetric, so $H = -i(A \oplus 0_1)$ is traceless Hermitian. Set $X_j := X_{j,N-1} = \frac{1}{\sqrt{2}}(e_j + e_j^*)$ with $e_j = |j\rangle\langle N-1|$. Because $(A \oplus 0_1)|N-1\rangle = 0$ and $\langle N-1|(A \oplus 0_1) = 0$,
+\[
+  [iH, e_j] \;=\; (A \oplus 0_1)|j\rangle\langle N-1| \;=\; \sum_{k=0}^{N-2} A_{k,j}\, e_k.
+\]
+Since $A_{k,j} \in \mathbb{R}$, taking the Hermitian conjugate gives $[iH, e_j^*] = \sum_{k=0}^{N-2} A_{k,j}\, e_k^*$, and adding the two equations shows that $\operatorname{span}\{X_0,\dots,X_{N-2}\}$ is \emph{exactly invariant} under $\ad_{iH}$:
+\begin{equation}\label{eq:book-inv}
+  [iH, X_j] \;=\; \sum_{k=0}^{N-2} A_{k,j}\, X_k \qquad (0 \le j \le N-2).
+\end{equation}
+Consequently, for every $E_a \notin \{X_0,\dots,X_{N-2}\}$ and every $j \in \{0,\dots,N-2\}$, we have $T(E_a, X_j) = \Tr(E_a [iH, X_j]) = 0$, and by skew-symmetry $T(X_j, E_a) = 0$. Meanwhile, for any two operators $E_a, E_b \notin \{X_0,\dots,X_{N-2}\}$, their rates are identically equal ($\gamma_a = \gamma_b = 1$), forcing $S_{a,b} = 0$ and hence $\Mcoh(E_a, E_b) = 0$.
+
+It remains only to compute the $(N-1)\times(N-1)$ block on $\{X_0,\dots,X_{N-2}\}$. For $k \neq j$, the rate square roots are $r_k = k+1$ and $r_j = j+1$, so
+\[
+  \Mcoh(X_k, X_j) \;=\; S(X_k, X_j)\, T(X_k, X_j)
+  \;=\; \frac{(k+1)^2 - (j+1)^2}{2(k+1)(j+1)} \cdot \frac{2(j+1)(k+1)}{(k+1)^2 - (j+1)^2} \;=\; 1
+\]
+(Lean~4 Theorem~\leanid{reciprocal\ub kernel\ub hadamard\ub exact}), while $\Mcoh(X_j, X_j) = 0$. This proves~\eqref{eq:book-M} identically. Finally, for every $m \ge 2$, the matrix $J_m - I_m$ has eigenvalue $m-1$ on the all-ones vector $\mathbf{1}_m$ and eigenvalue $-1$ with multiplicity $m-1$ on $\mathbf{1}_m^\perp$ (Lean~4 Theorems~\leanid{jMinusI\ub all\ub ones\ub eig}, \leanid{jMinusI\ub orth\ub eig}, and~\leanid{jMinusI\ub spectral\ub lower\ub bound}), giving $\lambda_{\max}(\Mcoh) = N - 2$ and $\lambda_{\min}(\Mcoh) = -1$ for every $N \ge 4$, hence $\Rrat(\gamma, H) = N - 2$.
+\end{proof}
+
+\section{Exact \texorpdfstring{$2N-2$}{2N-2} Detailed-Balance Saturation and Exact Solution for All Even \texorpdfstring{$N$}{N}}\label{sec:2N2}
+
+Theorem~\ref{thm:book} exploits only the $(N-1)$-dimensional $X$-sector $\operatorname{span}\{X_{j,N-1}\}$, leaving both the $Y$-sector $\operatorname{span}\{Y_{j,N-1}\}$ and the last Cartan generator $H_{N-1}$ idle. By uniting all three into the $(2N-1)$-dimensional subspace
+\begin{equation}\label{eq:W0-def}
+  W_0 \;:=\; \operatorname{span}\{X_{j,N-1},\, Y_{j,N-1}\}_{j=0}^{N-2} \;\oplus\; \mathbb{R} H_{N-1} \;\subset\; \suN,
+  \qquad \dim(W_0) = 2N - 1,
+\end{equation}
+we double the asymptotic slope from $1$ to $2$ and saturate the Vizing--Baranyai ceiling~\eqref{eq:gm-ceiling} identically for every even $N \ge 2$.
+
+\begin{theorem}[Exact $2N-2$ Detailed-Balance Saturation on $W_0$]\label{thm:2N2}
+Let $N \ge 2$, set $m := N - 1$, and order the orthonormal generalized Gell-Mann basis $\mathcal{E}_{\mathrm{GM}}(N)$ with $W_0$ first: $X_j := X_{j,N-1}$, $Y_j := Y_{j,N-1}$ ($0 \le j \le m-1$), $H_{N-1}$, followed by the remaining $(N-1)^2 - 1$ internal $\mathfrak{su}(N-1)$ generators spanning $W_0^\perp$. For parameters $\varepsilon \in (0, 1]$ and $\Gamma > 4(1 + m\varepsilon)$, define the strictly positive jump rates
+\begin{equation}\label{eq:W0-rates}
+  g_j := 1 + \varepsilon(j+1), \quad
+  \gamma(X_j) = g_j, \quad
+  \gamma(Y_j) = 4 g_j, \quad
+  \gamma(H_{N-1}) = \Gamma, \quad
+  \gamma(E_e) = 1 \;\; (E_e \in W_0^\perp),
+\end{equation}
+and the Hermitian Hamiltonian $H_{\varepsilon,\Gamma} := (S_{\mathrm{mat}} + i A_{\mathrm{mat}}) \oplus 0_1 + \sum_{j=0}^{m-1} (c_X X_j + c_Y Y_j) \in M_N(\mathbb{C})$ (whose traceless part yields the identical commutator $\ad_{i H_{\varepsilon,\Gamma}}$), where
+\begin{align}
+  (S_{\mathrm{mat}})_{k,j} &= -\frac{4}{3} \quad (0 \le j, k \le m-1), &
+  (A_{\mathrm{mat}})_{k,j} &=
+  \begin{cases}
+    -\dfrac{2\sqrt{g_k g_j}}{g_k - g_j} & (k \neq j),\\[0.6em]
+    0 & (k = j),
+  \end{cases} \label{eq:W0-Htop}\\
+  c_X &= -4\sqrt{\frac{N-1}{N\Gamma}}, &
+  c_Y &= 2\sqrt{\frac{N-1}{N\Gamma}}. \label{eq:W0-cXcY}
+\end{align}
+Then for every $N \ge 2$ and every $\varepsilon \in (0, 1]$, $\Gamma > 4(1+m\varepsilon)$:
+\begin{enumerate}
+  \item \textbf{Exact Algebraic Invariants:} Both the $X$-$X$ block and the $Y$-$Y$ block of $\Mcoh(\gamma_{\varepsilon,\Gamma}, H_{\varepsilon,\Gamma})$ equal $J_{m} - I_{m}$ \emph{identically}; the external block $M_{W_0^\perp, W_0^\perp}$ vanishes \emph{identically}; and the coupling between $H_{N-1}$ and $W_0^\perp$ vanishes \emph{identically}.
+  \item \textbf{Joint Operator-Norm Convergence:} Setting $E_{\varepsilon,\Gamma} := \Mcoh(\gamma_{\varepsilon,\Gamma}, H_{\varepsilon,\Gamma}) - \bigl((J_{2N-1} - I_{2N-1}) \oplus 0_{(N-1)^2-1}\bigr)$, the remainder satisfies $\|E_{\varepsilon,\Gamma}\|_{\op} = O_N(\varepsilon + \Gamma^{-1/2}) \to 0$ as $(\varepsilon, \Gamma^{-1}) \to (0^+, 0^+)$.
+  \item \textbf{Saturation:} Consequently, $\lim_{(\varepsilon,\Gamma^{-1})\to(0^+,0^+)} \Rrat(\gamma_{\varepsilon,\Gamma}, H_{\varepsilon,\Gamma}) = 2N - 2$, proving
+  \begin{equation}\label{eq:gm-lb}
+    \Rrat_N^{\mathrm{GM,DB}} \;\ge\; 2N - 2 \qquad (\forall\, N \ge 2).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $H_{\varepsilon,\Gamma} = H_{\mathrm{top}} + H_{\mathrm{mix}}$ with $H_{\mathrm{top}} = (S_{\mathrm{mat}} + i A_{\mathrm{mat}}) \oplus 0_1$ and $H_{\mathrm{mix}} = \sum_{r=0}^{m-1} (c_X X_r + c_Y Y_r)$. Because $S_{\mathrm{mat}}$ is real symmetric and $A_{\mathrm{mat}}$ is real skew-symmetric, $H_{\mathrm{top}}$ is Hermitian (and subtracting $\frac{1}{N}\Tr(H_{\mathrm{top}})I_N$ places $H_{\varepsilon,\Gamma} \in \suN$ without changing any commutator). We inspect all blocks of $\Mcoh(\gamma_{\varepsilon,\Gamma}, H_{\varepsilon,\Gamma})$:
+
+\smallskip
+\noindent\emph{1.\ $XX$, $YY$, and $XY$ blocks.}
+With $e_j = |j\rangle\langle N-1|$, we have $X_j = \frac{1}{\sqrt{2}}(e_j + e_j^*)$ and $Y_j = \frac{1}{\sqrt{2}}(-i e_j + i e_j^*)$. Since $i H_{\mathrm{top}} = (-A_{\mathrm{mat}} + i S_{\mathrm{mat}}) \oplus 0_1$, direct matrix multiplication gives $[i H_{\mathrm{top}}, e_j] = \sum_{k=0}^{m-1} (-A_{k,j} + i S_{k,j}) e_k$ and hence
+\begin{equation}\label{eq:W0-adtop}
+  [i H_{\mathrm{top}}, X_j] = \sum_{k=0}^{m-1} \bigl(-A_{k,j} X_k - S_{k,j} Y_k\bigr), \qquad
+  [i H_{\mathrm{top}}, Y_j] = \sum_{k=0}^{m-1} \bigl(S_{k,j} X_k - A_{k,j} Y_k\bigr).
+\end{equation}
+Meanwhile, $[i H_{\mathrm{mix}}, X_j]$ and $[i H_{\mathrm{mix}}, Y_j]$ are commutators of operators supported solely in row/column $N-1$ with each other, so they lie entirely in the block-diagonal algebra $\mathfrak{su}(N-1) \oplus \mathbb{R} H_{N-1} = W_0^\perp \oplus \mathbb{R} H_{N-1}$, which is orthogonal to $\operatorname{span}\{X_k, Y_k\}$. Therefore $H_{\mathrm{mix}}$ contributes \emph{zero} to the $XX$, $YY$, and $XY$ blocks of $T(H_{\varepsilon,\Gamma})$. For $k \neq j$:
+\[
+  \Mcoh(X_k, X_j) = S(X_k, X_j)(-A_{k,j}) = \frac{g_k - g_j}{2\sqrt{g_k g_j}} \cdot \frac{2\sqrt{g_k g_j}}{g_k - g_j} = 1,
+\]
+and because $\gamma(Y_k)/\gamma(Y_j) = (4g_k)/(4g_j) = g_k/g_j$, also $\Mcoh(Y_k, Y_j) = 1$ identically for all $\varepsilon, \Gamma$. On the $XY$ block (for \emph{all} $0 \le k, j \le m-1$, including $k=j$), $T(X_k, Y_j) = S_{k,j} = -\frac{4}{3}$ and $S(X_k, Y_j) = \frac{g_k - 4 g_j}{2\sqrt{4 g_k g_j}} = \frac{g_k - 4 g_j}{4\sqrt{g_k g_j}}$, yielding
+\begin{equation}\label{eq:W0-xy}
+  \Mcoh(X_k, Y_j) \;=\; \frac{4 g_j - g_k}{3\sqrt{g_k g_j}} \;=\; 1 + O_N(\varepsilon)
+  \qquad (\forall\, 0 \le k, j \le m-1).
+\end{equation}
+
+\smallskip
+\noindent\emph{2.\ Couplings with $H_{N-1}$.}
+From~\eqref{eq:gm-h}, $[H_{N-1}, H_{\mathrm{top}}] = 0$, and with $\beta_N := \sqrt{N/(N-1)}$ we have $[H_{N-1}, e_r] = \beta_N e_r$, hence $[i H_{N-1}, X_r] = -\beta_N Y_r$ and $[i H_{N-1}, Y_r] = +\beta_N X_r$. Since
+\[
+  T(E_a, H_{N-1}) = \Tr\bigl(E_a [i H_{\mathrm{mix}}, H_{N-1}]\bigr) = -\Tr\bigl(E_a [i H_{N-1}, H_{\mathrm{mix}}]\bigr),
+\]
+we obtain
+\begin{align*}
+  T(X_k, H_{N-1}) &= -c_Y \sqrt{\tfrac{N}{N-1}} = -\frac{2}{\sqrt{\Gamma}},
+  & \Mcoh(X_k, H_{N-1}) &= \frac{\Gamma - g_k}{\Gamma\sqrt{g_k}} = 1 + O_N(\varepsilon + \Gamma^{-1}),\\
+  T(Y_k, H_{N-1}) &= +c_X \sqrt{\tfrac{N}{N-1}} = -\frac{4}{\sqrt{\Gamma}},
+  & \Mcoh(Y_k, H_{N-1}) &= \frac{\Gamma - 4g_k}{\Gamma\sqrt{g_k}} = 1 + O_N(\varepsilon + \Gamma^{-1}),
+\end{align*}
+using $S(X_k, H_{N-1}) = \frac{g_k - \Gamma}{2\sqrt{g_k\Gamma}}$ and $S(Y_k, H_{N-1}) = \frac{4g_k - \Gamma}{4\sqrt{g_k\Gamma}}$.
+Moreover, $[i H_{\mathrm{mix}}, H_{N-1}] \in \operatorname{span}\{X_r, Y_r\} \perp W_0^\perp$ and $[H_{\mathrm{top}}, H_{N-1}] = 0$, so $T(E_e, H_{N-1}) = 0$ and $\Mcoh(E_e, H_{N-1}) = 0$ \emph{identically} for every $E_e \in W_0^\perp$.
+
+\smallskip
+\noindent\emph{3.\ External block $W_0^\perp \times W_0^\perp$ and cross-block $W_0^\perp \times W_0$.}
+For all $E_a, E_b \in W_0^\perp$, $\gamma(E_a) = \gamma(E_b) = 1$, so $S_{a,b} = 0$ and $\Mcoh(E_a, E_b) = 0$ \emph{identically}. For $E_e \in W_0^\perp$ against $X_j$ or $Y_j$, equation~\eqref{eq:W0-adtop} shows $[i H_{\mathrm{top}}, X_j], [i H_{\mathrm{top}}, Y_j] \in \operatorname{span}\{X_k, Y_k\} \perp W_0^\perp$, so $H_{\mathrm{top}}$ contributes \emph{zero} to $T(E_e, X_j)$ and $T(E_e, Y_j)$! The sole contribution comes from $H_{\mathrm{mix}} = O(\Gamma^{-1/2})$, while $|S(E_e, X_j)| = O_N(\varepsilon)$ and $|S(E_e, Y_j)| \le 2$ uniformly for $\varepsilon \in (0, 1]$. Thus
+\[
+  \bigl|\Mcoh(E_e, X_j)\bigr| = O_N(\varepsilon \Gamma^{-1/2}), \qquad
+  \bigl|\Mcoh(E_e, Y_j)\bigr| = O_N(\Gamma^{-1/2}),
+\]
+uniformly across $\varepsilon \in (0, 1]$. Combining Parts~1--3 gives $\|E_{\varepsilon,\Gamma}\|_{\op} \le \|E_{\varepsilon,\Gamma}\|_F = O_N(\varepsilon + \Gamma^{-1/2}) \to 0$. By Weyl's eigenvalue stability theorem, $\lambda_{\max}(\Mcoh) \to \lambda_{\max}(J_{2N-1}-I_{2N-1}) = 2N-2$ and $\lambda_{\min}(\Mcoh) \to -1$, proving $\Rrat(\gamma_{\varepsilon,\Gamma}, H_{\varepsilon,\Gamma}) \to 2N - 2$ and~\eqref{eq:gm-lb}.
+\end{proof}
+
+Combining Corollary~\ref{cor:gm-vizing} and Theorem~\ref{thm:2N2} immediately delivers our main exact dimensional theorem.
+
+\begin{corollary}[Exact Detailed-Balance Gell-Mann Rectification Ceiling for All Even $N$]\label{cor:exact-even}
+For every integer $N \ge 2$:
+\begin{equation}\label{eq:exact-even}
+  \Rrat_N^{\mathrm{GM,DB}} \;=\; 2N - 2 \quad (\forall\, N \ge 2 \text{ even}), \qquad
+  2N - 2 \;\le\; \Rrat_N^{\mathrm{GM,DB}} \;\le\; 2N \quad (\forall\, N \ge 3 \text{ odd}),
+\end{equation}
+and the universal asymptotic slope is exact across all $N$:
+\begin{equation}\label{eq:exact-slope}
+  \lim_{N \to \infty} \frac{\Rrat_N^{\mathrm{GM,DB}}}{N} \;=\; 2.
+\end{equation}
+\end{corollary}
+
+Figure~\ref{fig:chromatic-sep} and Table~\ref{tab:scaling} display the exact dimensional scaling across $N = 2,\dots,12$ alongside 35-digit \texttt{mpmath} eigenvalues of the \emph{full} $(N^2-1)\times(N^2-1)$ matrix $\Mcoh(\gamma_{\varepsilon,\Gamma}, H_{\varepsilon,\Gamma})$ (including all $W_0 \leftrightarrow W_0^\perp$ couplings) confirming the predicted $O(\varepsilon)$ convergence to $2N-2$ for $N = 2, 3, 4, 5, 6$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  name=panelA,
+  width=0.43\textwidth,
+  height=6.1cm,
+  xlabel={Hilbert-space dimension $N$},
+  ylabel={Rectification ceiling / ratio $\Rrat$},
+  xmin=1.7, xmax=12.3,
+  ymin=0, ymax=24.5,
+  xtick={2,3,4,5,6,7,8,9,10,11,12},
+  ytick={0,4,8,12,16,20,24},
+  grid=major,
+  grid style={gray!22},
+  legend style={at={(0.03,0.97)}, anchor=north west, font=\scriptsize, fill=white, fill opacity=0.92, draw=gray!50},
+  title style={font=\small\bfseries},
+  title={(a) Scaling \& basis separation ($N=2\dots 12$)}
+]
+% Gell-Mann DB upper bound (2N-2 even, 2N odd)
+\addplot[color=blue!45!black, dashed, line width=0.8pt, mark=none] coordinates {
+  (2,2) (3,6) (4,6) (5,10) (6,10) (7,14) (8,14) (9,18) (10,18) (11,22) (12,22)
+};
+\addlegendentry{GM-DB upper ($\chi-1$)}
+
+% Gell-Mann DB lower bound = 2N-2 (exact for all even N)
+\addplot[color=blue!75!black, line width=1.4pt, mark=*, mark size=1.8pt] coordinates {
+  (2,2) (3,4) (4,6) (5,8) (6,10) (7,12) (8,14) (9,16) (10,18) (11,20) (12,22)
+};
+\addlegendentry{GM-DB $2N-2$ (exact even $N$)}
+
+% Weyl-Heisenberg universal ceiling psi(N)-1
+\addplot[color=red!75!black, line width=1.2pt, mark=square*, mark size=1.9pt] coordinates {
+  (2,2) (3,3) (4,5) (5,5) (6,11) (7,7) (8,11) (9,11) (10,17) (11,11) (12,23)
+};
+\addlegendentry{All chiral WH $\le \psi(N)-1$}
+
+% Non-asymptotic Book proof N-2
+\addplot[color=teal!75!black, dotted, line width=1.1pt, mark=triangle*, mark size=1.8pt] coordinates {
+  (4,2) (5,3) (6,4) (7,5) (8,6) (9,7) (10,8) (11,9) (12,10)
+};
+\addlegendentry{Book proof $N-2$ (exact)}
+
+% Certified finite witnesses at N=3 (3.23145) and N=4 (5.43924)
+\addplot[only marks, mark=star, mark size=3.2pt, color=orange!85!black] coordinates {
+  (3,3.23145) (4,5.43924)
+};
+\addlegendentry{Certified finite witnesses}
+\end{axis}
+
+\begin{axis}[
+  name=panelB,
+  at={(panelA.east)},
+  anchor=west,
+  xshift=1.95cm,
+  width=0.43\textwidth,
+  height=6.1cm,
+  xmode=log,
+  ymode=log,
+  xlabel={Splitting parameter $\varepsilon$ ($\Gamma = 10^{14}$)},
+  ylabel={Gap $(2N-2) - \Rrat$},
+  xmin=6e-5, xmax=1.6e-1,
+  ymin=4e-5, ymax=6,
+  grid=major,
+  grid style={gray!22},
+  legend style={at={(0.03,0.97)}, anchor=north west, font=\scriptsize, fill=white, fill opacity=0.92, draw=gray!50},
+  title style={font=\small\bfseries},
+  title={(b) Full $(N^2{-}1)$-dim convergence}
+]
+% N=2
+\addplot[color=black!75, line width=1.0pt, mark=o, mark size=1.7pt] coordinates {
+  (1e-1, 0.0618825) (3e-2, 0.0195448) (1e-2, 0.0066152) (3e-3, 0.0019953) (1e-3, 0.0006661) (3e-4, 0.0002000) (1e-4, 6.66615e-5)
+};
+\addlegendentry{$N=2$ ($d=3$)}
+
+% N=3
+\addplot[color=blue!75!black, line width=1.1pt, mark=*, mark size=1.6pt] coordinates {
+  (1e-1, 0.3841936) (3e-2, 0.1329831) (1e-2, 0.0463732) (3e-3, 0.0141407) (1e-3, 0.0047358) (3e-4, 0.0014231) (1e-4, 0.0004746)
+};
+\addlegendentry{$N=3$ ($d=8$)}
+
+% N=4
+\addplot[color=teal!75!black, line width=1.1pt, mark=square*, mark size=1.6pt] coordinates {
+  (1e-1, 1.0422953) (3e-2, 0.3924117) (1e-2, 0.1411420) (3e-3, 0.0435496) (1e-3, 0.0146358) (3e-4, 0.0044034) (1e-4, 0.0014690)
+};
+\addlegendentry{$N=4$ ($d=15$)}
+
+% N=5
+\addplot[color=orange!80!black, line width=1.1pt, mark=triangle*, mark size=1.8pt] coordinates {
+  (1e-1, 2.0650514) (3e-2, 0.8479983) (1e-2, 0.3162088) (3e-3, 0.0989840) (1e-3, 0.0334097) (3e-4, 0.0100673) (1e-4, 0.0033600)
+};
+\addlegendentry{$N=5$ ($d=24$)}
+
+% N=6
+\addplot[color=red!75!black, line width=1.1pt, mark=diamond*, mark size=1.8pt] coordinates {
+  (1e-1, 3.4039596) (3e-2, 1.5226136) (1e-2, 0.5910696) (3e-3, 0.1881922) (1e-3, 0.0638503) (3e-4, 0.0192755) (1e-4, 0.0064367)
+};
+\addlegendentry{$N=6$ ($d=35$)}
+\end{axis}
+\end{tikzpicture}
+\caption{Chromatic ceilings, exact $2N-2$ saturation, and strict basis separation (35-digit \texttt{mpmath} data from \leanid{data/\allowbreak fig1\ub chromatic\ub separation.json}). (a)~Dimensional scaling for $N=2,\dots,12$: GNS-detailed-balance Gell-Mann achieves $2N-2$ identically for all even $N$ (and $[2N-2, 2N]$ for odd $N$), strictly surpassing the universal Dedekind--Hoffman ceiling $\psi(N)-1$ of \emph{all} chiral Weyl--Heisenberg generators at every prime power $N = 3,4,5,7,8,9,11$ and at $N=10$; orange stars mark the Lean-certified $N=3$ witness ($3.23145 > 3$) and zero-float rational $N=4$ witness ($5.43924 > 5$). (b)~Log--log convergence of the full $(N^2-1)\times(N^2-1)$ matrix gap $(2N-2) - \Rrat(\varepsilon, \Gamma=10^{14})$ for $N=2,\dots,6$, confirming clean $O(\varepsilon)$ convergence on $\slN$.}\label{fig:chromatic-sep}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Exact chromatic ceilings, detailed-balance lower bounds, Dedekind $\psi(N)$ values, and strict basis separation ($\Rrat_N^{\mathrm{WH}} < \Rrat_N^{\mathrm{GM,DB}}$) across dimensions $N = 2,\dots,12$.}\label{tab:scaling}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$N$ & $d$ & $\psi(N)$ & WH ($\le\psi{-}1$) & Book (exact) & GM lb ($2N{-}2$) & GM ub ($\chi{-}1$) & Strict sep.? \\
+\midrule
+2  & 3   & 3  & $\le 2$ (exact) & ---  & 2  & 2 (exact)  & No (equal) \\
+3  & 8   & 4  & $\le 3$         & ---  & 4  & 6          & \textbf{Yes} ($3 < 3.23145 \le 4$) \\
+4  & 15  & 6  & $\le 5$         & 2    & 6  & 6 (exact)  & \textbf{Yes} ($5 < 5.43924 \le 6$) \\
+5  & 24  & 6  & $\le 5$         & 3    & 8  & 10         & \textbf{Yes} ($5 < 8$) \\
+6  & 35  & 12 & $\le 11$        & 4    & 10 & 10 (exact) & Open ($\psi{-}1 = 11$) \\
+7  & 48  & 8  & $\le 7$         & 5    & 12 & 14         & \textbf{Yes} ($7 < 12$) \\
+8  & 63  & 12 & $\le 11$        & 6    & 14 & 14 (exact) & \textbf{Yes} ($11 < 14$) \\
+9  & 80  & 12 & $\le 11$        & 7    & 16 & 18         & \textbf{Yes} ($11 < 16$) \\
+10 & 99  & 18 & $\le 17$        & 8    & 18 & 18 (exact) & \textbf{Yes} ($17 < 18$) \\
+11 & 120 & 12 & $\le 11$        & 9    & 20 & 22         & \textbf{Yes} ($11 < 20$) \\
+12 & 143 & 24 & $\le 23$        & 10   & 22 & 22 (exact) & Open ($\psi{-}1 = 23$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Strict Basis Separation Across All Prime Powers and Certified Finite Witnesses}\label{sec:separation}
+
+We now answer \textbf{Q3} conclusively: even though Weyl--Heisenberg semigroups are permitted arbitrary chiral (non-detailed-balance) rates while generalized Gell-Mann semigroups obey strict GNS detailed balance and CLSI, the commutator geometry of $\mathcal{E}_{\mathrm{GM}}(N)$ strictly outperforms $\mathcal{E}_{\mathrm{WH}}(N)$ across every prime-power Hilbert-space dimension $N = p^k \ge 3$ (and across all composite dimensions with $\psi(N) < 2N-1$).
+
+\begin{theorem}[Strict Basis Separation for Every Prime Power $N = p^k \ge 3$]\label{thm:prime-sep}
+For every integer $N \ge 3$ satisfying $\psi(N) < 2N - 1$---and in particular for \emph{every} prime power $N = p^k \ge 3$ ($p$ prime, $k \ge 1$, $p^k \ge 3$)---strict basis separation holds:
+\begin{equation}\label{eq:prime-sep}
+  \sup_{\text{all chiral WH}} \Rrat_N^{\mathrm{WH}}
+  \;\le\; \psi(N) - 1
+  \;<\; 2N - 2
+  \;\le\; \sup_{\text{GNS-DB Gell-Mann}} \Rrat_N^{\mathrm{GM,DB}}.
+\end{equation}
+For primes $p \ge 3$, the multiplicative separation ratio satisfies $\Rrat_p^{\mathrm{GM,DB}} / \Rrat_p^{\mathrm{WH}} \ge (2p-2)/p \to 2$; for powers of two $N = 2^k \ge 4$, $\Rrat_{2^k}^{\mathrm{GM,DB}} = 2^{k+1}-2$ exceeds $\Rrat_{2^k}^{\mathrm{WH}} \le 3\cdot 2^{k-1}-1$ by at least $2^{k-1}-1$.
+\end{theorem}
+
+\begin{proof}
+By Corollary~\ref{cor:wh-dedekind} and Theorem~\ref{thm:2N2}, $\Rrat_N^{\mathrm{WH}} \le \psi(N) - 1$ and $\Rrat_N^{\mathrm{GM,DB}} \ge 2N - 2$. Whenever $N = p^k \ge 3$, $\psi(p^k) = p^k + p^{k-1}$, and
+\[
+  (2p^k - 2) - (p^k + p^{k-1} - 1) \;=\; (p - 1)p^{k-1} - 1 \;>\; 0
+\]
+because either $p \ge 3, k \ge 1$ (giving $(p-1)p^{k-1} \ge 2$) or $p = 2, k \ge 2$ (giving $2^{k-1} \ge 2$). This arithmetic inequality is machine-checked parametrically in Lean~4 Theorem~\leanid{prime\ub power\ub strict\ub separation\ub arith}.
+\end{proof}
+
+\begin{remark}[Composite Dimensions and Even Multiples of $6$]
+Because $\psi(N)/N = \prod_{p\mid N}(1+1/p)$, strict separation $\psi(N) < 2N - 1$ also holds for many non-prime-powers (e.g., $N = 10$, where $\psi(10) - 1 = 17 < 18 = \Rrat_{10}^{\mathrm{GM,DB}}$, and every odd semiprime $p q$ since $(1+1/p)(1+1/q) \le \frac{4}{3}\cdot\frac{6}{5} = \frac{8}{5} < 2$). The first dimensions where $\psi(N) - 1$ exceeds $2N - 2$ are $N = 6$ ($\psi(6)-1 = 11 > 10$) and $N = 12$ ($\psi(12)-1 = 23 > 22$), since $(1+\frac{1}{2})(1+\frac{1}{3}) = 2$. Whether chiral Weyl--Heisenberg actually exceeds $10$ at $N=6$ remains an intriguing open question (Section~\ref{sec:wh3}).
+\end{remark}
+
+To ensure that strict basis separation at the two smallest dimensions $N=3$ and $N=4$ does not rely on any limiting argument or floating-point arithmetic, we construct explicit finite, completely self-contained exact algebraic witnesses.
+
+\begin{theorem}[Kernel-Certified $N=3$ Integer Witness and Zero-Float $N=4$ Rational Witness]\label{thm:witnesses}
+\leavevmode
+\begin{enumerate}
+  \item \textbf{Lean~4 Kernel-Certified $N=3$ GNS-DB Witness ($\Rrat_3^{\mathrm{GM,DB}} \ge 3.23145 > 3 \ge \Rrat_3^{\mathrm{WH}}$):}
+  In the standard $\suThree$ Gell-Mann basis $E_a = \frac{1}{\sqrt{2}}\lambda_a$ ($a = 1,\dots,8$, indexed $0,\dots,7$ in Lean), set
+  \begin{equation}\label{eq:n3-params}
+    r = (10, 10, 10, 10, 20, 11, 22, 100), \qquad
+    q = (-420, -3300, 0, -42, 21, -42, 21, -140),
+  \end{equation}
+  with strictly positive integer decay rates $\gamma_a = r_a^2$ ($a \le 6$), $\gamma_7 = 3 r_7^2 = 30000$, and traceless Hermitian Hamiltonian $H = \sum_{c=0}^{6} q_c E_c + q_7\sqrt{3}\, E_7$. Then every irrational $\sqrt{3}$ factor cancels identically in $M_{\mathrm{int}} := \frac{2200\sqrt{2}}{21}\Mcoh(\gamma, H) \in \mathbb{Z}^{8\times 8}$ (listed explicitly in Appendix~\ref{app:witness}, Table~\ref{tab:witM}). On the vector $v = (0,0,0,1,1,1,1,1)^T$,
+  \begin{equation}\label{eq:n3-rq}
+    \frac{v^T M_{\mathrm{int}} v}{\|v\|_2^2} \;=\; \frac{646290}{5} \;=\; 129258.
+  \end{equation}
+  Moreover, the shifted operator $M_{\mathrm{int}} + 40000 I_8$ admits an exact $K=1$ integer Cholesky plus strict diagonal-dominance decomposition
+  \begin{equation}\label{eq:n3-chol}
+    M_{\mathrm{int}} + 40000 I_8 \;=\; R_{\mathrm{chol}}^T R_{\mathrm{chol}} + \mathrm{Rem},
+  \end{equation}
+  where $R_{\mathrm{chol}} \in \mathbb{Z}^{8\times 8}$ has upper-triangular integer entries in $[-90, 199]$ (Table~\ref{tab:witR}) and $\mathrm{Rem} = \mathrm{Rem}^T$ satisfies $\mathrm{Rem}_{ii} - \sum_{j\neq i}|\mathrm{Rem}_{ij}| \ge 128 > 0$ for all $i = 0,\dots,7$. Therefore $M_{\mathrm{int}} + 40000 I_8 > 0$, proving inside the Lean~4.36.0 kernel (Theorem~\leanid{su3\ub gellmann\ub strictly\ub beats\ub all\ub chiral\ub wh3}):
+  \begin{equation}\label{eq:n3-bound}
+    \Rrat_3^{\mathrm{GM,DB}} \;\ge\; \frac{129258}{40000} \;=\; \frac{64629}{20000} \;=\; 3.23145 \;>\; 3 \;\ge\; \Rrat_3^{\mathrm{WH}}
+  \end{equation}
+  (the witness's exact 35-digit spectral ratio is $\lambda_{\max}/\lvert\lambda_{\min}\rvert = 129522.435 / 39417.141 \approx 3.285942$).
+
+  \item \textbf{Zero-Float Rational Schur-Complement $N=4$ GNS-DB Witness ($\Rrat_4^{\mathrm{GM,DB}} > 5.4392 > 5 \ge \Rrat_4^{\mathrm{WH}}$):}
+  Specializing Theorem~\ref{thm:2N2} at $N=4$ to integer rate roots $r_X = (100, 101, 102)$, $r_Y = (200, 202, 204)$, $\gamma(H_3) = 3 \cdot 10000^2$, $\gamma(E_e) = 100^2$ ($E_e \in W_0^\perp$), and $c_Y = \frac{1}{100}$, $c_X = -\frac{1}{50}$, the $15\times 15$ Hadamard--Adjoint matrix has the exact block form $\Mcoh = \begin{psmallmatrix} M_{W_0} & B \\ B^T & 0_8 \end{psmallmatrix}$ with $M_{W_0} \in \mathbb{Q}^{7\times 7}$ purely rational and $B B^T \in \mathbb{Q}^{7\times 7}$ purely rational (each external column carries a single radical normalization factor $1/\sqrt{2}$ or $1/\sqrt{6}$ that squares to a rational). The Rayleigh quotient on $v = \mathbf{1}_7 \oplus 0_8$ equals $21573485749/3605700000 \approx 5.983162$, and exact rational $LDL^T$ factorization of the Schur complement
+  \begin{equation}\label{eq:n4-schur}
+    S_{11/10} \;:=\; M_{W_0} + \frac{11}{10} I_7 - \frac{10}{11} B B^T \;\in\; \mathbb{Q}^{7\times 7}
+  \end{equation}
+  certifies $S_{11/10} > 0 \iff \Mcoh + \frac{11}{10} I_{15} > 0$ in zero-float SymPy, proving
+  \begin{equation}\label{eq:n4-bound}
+    \Rrat_4^{\mathrm{GM,DB}} \;\ge\; \frac{21573485749}{3966270000} \;\approx\; 5.439238 \;>\; 5 \;=\; \psi(4) - 1 \;\ge\; \Rrat_4^{\mathrm{WH}}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For Part~1, the $\suThree$ structure constants satisfy $[E_c, E_b] = i\sqrt{2}\sum_a f_{cba} E_a$, hence $T_{a,b} = \Tr(E_a [iH, E_b]) = \sqrt{2}\sum_c h_c f_{cab}$ (noting $[iE_c, E_b] = -\sqrt{2}\sum_a f_{cba} E_a = +\sqrt{2}\sum_a f_{cab} E_a$). The only nonzero structure constants involving index $7$ ($\lambda_8$) are $f_{3,4,7} = f_{5,6,7} = \sqrt{3}/2$ and permutations. When $c = 7$ ($a, b < 7$), $h_7 f_{7ab} = (q_7\sqrt{3})(\frac{\sqrt{3}}{2}\tilde{f}_{7ab}) = \frac{3}{2}q_7 \tilde{f}_{7ab} \in \frac{1}{2}\mathbb{Z}$; when $a = 7$ or $b = 7$ (so $c < 7$), $T_{a,b}$ carries a single factor $\sqrt{3}$ that cancels identically against $\sqrt{\gamma_7} = r_7\sqrt{3}$ in $S_{a,b} = (\gamma_a - \gamma_b)/(2\sqrt{\gamma_a\gamma_b})$. Scaling by $\frac{2200\sqrt{2}}{21}$ clears all denominators and $\sqrt{2}$, yielding the exact integer matrix $M_{\mathrm{int}}$ in Table~\ref{tab:witM} (Lean~4 Theorem~\leanid{witM\ub first\ub principles}, and independently verified from the full $24\times 24$ GKSL Choi pencil in SymPy). Direct evaluation gives $v^T M_{\mathrm{int}} v = 646290$ and $\|v\|_2^2 = 5$ (Theorem~\leanid{witM\ub rayleigh}). For any $x \in \mathbb{R}^8$, $x^T(M_{\mathrm{int}} + 40000 I_8)x = \|R_{\mathrm{chol}} x\|_2^2 + x^T \mathrm{Rem}\, x \ge 0$ because Gram forms are positive semidefinite (Theorem~\leanid{gram\ub quad\ub nonneg}) and symmetric diagonally dominant matrices are positive semidefinite via $2 x^T \mathrm{Rem}\, x = \sum_i (\mathrm{Rem}_{ii} - \sum_{j\neq i}|\mathrm{Rem}_{ij}|)x_i^2 + \sum_{i\neq j}|\mathrm{Rem}_{ij}|(x_i + \operatorname{sgn}(\mathrm{Rem}_{ij})x_j)^2 \ge 0$ (Theorems~\leanid{diag\ub dom\ub quad\ub nonneg} and~\leanid{cholesky\ub dd\ub psd}). Thus $\lambda_{\min}(M_{\mathrm{int}}) \ge -40000$ (Theorem~\leanid{witM\ub global\ub lower\ub bound}), and~\eqref{eq:n3-bound} follows immediately.
+
+For Part~2, because $\mu = \frac{11}{10} > 0$, standard Schur-complement congruence on $\Mcoh + \mu I_{15} = \begin{psmallmatrix} M_{W_0} + \mu I_7 & B \\ B^T & \mu I_8 \end{psmallmatrix}$ gives $\Mcoh + \mu I_{15} > 0 \iff S_\mu = M_{W_0} + \mu I_7 - \mu^{-1} B B^T > 0$ \cite{HornJohnson2013}. In $\mathcal{E}_{\mathrm{GM}}(4)$, every external operator $E_e \in W_0^\perp$ is either $X_{j,k}, Y_{j,k}, H_1$ (all entries rational multiples of $1/\sqrt{2}$) or $H_2 = \frac{1}{\sqrt{6}}\diag(1,1,-2,0)$ (all entries rational multiples of $1/\sqrt{6}$), while $H_{\mathrm{mix}} = \sum_{r=0}^{2}(c_X X_r + c_Y Y_r)$ has rational $c_X, c_Y$ and basis factor $1/\sqrt{2}$. Hence column $b_e$ of $B$ lies in $\frac{1}{\sqrt{2}}\mathbb{Q}^7$ (for $e \neq H_2$) or $\frac{1}{\sqrt{6}}\mathbb{Q}^7$ (for $e = H_2$), making $B B^T = \sum_{e} b_e b_e^T \in \mathbb{Q}^{7\times 7}$ and $S_{11/10} \in \mathbb{Q}^{7\times 7}$ purely rational. Exact zero-float SymPy verifies $S_{11/10} = L D L^T$ with all $7$ diagonal pivots strictly positive, proving $\lambda_{\min}(\Mcoh) > -\frac{11}{10}$ and~\eqref{eq:n4-bound}.
+\end{proof}
+
+\section{Single-Line \texorpdfstring{$N=3$}{N=3} Weyl--Heisenberg Ceiling and Open Problems}\label{sec:wh3}
+
+In \cite[Conjecture~7.3]{Eriksson2026N3Chiral}, it was conjectured that imposing detailed balance ($\gamma_a = \gamma_{-a}$) on $N=3$ Weyl--Heisenberg semigroups restores the qubit barrier $\Rrat_3^{\mathrm{WH,DB}} \le 2$ (despite chiral $N=3$ Weyl--Heisenberg reaching $\ge 2.3294$, and despite our Theorem~\ref{thm:witnesses} proving $\Rrat_3^{\mathrm{GM,DB}} \ge 3.23145$ under detailed balance in the Gell-Mann basis!). Our Chromatic Pinching Ceiling immediately proves two structural results for $N=3$ Weyl--Heisenberg:
+
+\begin{proposition}[Single-Line $N=3$ Weyl--Heisenberg Chromatic Ceiling]\label{prop:single-line}
+Let $N = 3$ and consider any Weyl--Heisenberg GKSL semigroup with arbitrary (chiral or detailed-balance) rates $\gamma \in \mathbb{R}_{>0}^8$ and any Hermitian Hamiltonian $H = \alpha W_d + \bar{\alpha} W_d^*$ supported on a single cyclic line $\ell = \{d, -d\} \subset \mathbb{F}_3^2 \setminus \{0\}$. Then the active non-commutation graph $G_{\mathrm{WH}}(3; \gamma, H)$ is a subgraph of the complete tripartite graph $K_{2,2,2}$ on the remaining $6$ operators, which has chromatic number $\chi(K_{2,2,2}) = 3$. Consequently,
+\begin{equation}\label{eq:single-line}
+  \Rrat(\gamma, H) \;\le\; 2.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Since $W_d$ and $W_{-d} \propto W_d^*$ commute with $H$, both indices $d, -d$ are isolated vertices in $G_{\mathrm{WH}}(3; \gamma, H)$. Removing the line $\ell$ from the $4$-line partition of $\mathbb{F}_3^2 \setminus \{0\}$ (Corollary~\ref{cor:wh-dedekind}) leaves exactly $3$ disjoint commuting pairs (independent sets of size $2$), forming a proper $3$-coloring of the remaining $6$ vertices (verified in Lean~4 Theorem~\leanid{wh3\ub single\ub line\ub three\ub coloring}). Theorem~\ref{thm:chromatic} then gives $\Rrat(\gamma, H) \le 3 - 1 = 2$.
+\end{proof}
+
+\begin{remark}[Reproducible Exploratory Evidence for Conjecture~7.3]
+Note that Proposition~\ref{prop:single-line} applies to arbitrary chiral rates (complementing the sharper monochromatic bound $\Rrat_3^{\mathrm{mono}} = (1+\sqrt{3})/2$ of \cite{Eriksson2026N3Chiral} via a purely graph-theoretic argument). For general multi-line Hamiltonians on the $N=3$ detailed-balance Weyl--Heisenberg subspace ($\gamma_a = \gamma_{-a}$, leaving $4$ independent line rates), Corollary~\ref{cor:wh-dedekind} already cuts the unconditional ceiling from $6$ down to $3$, while reproducible multi-start BFGS optimization in \leanid{scripts/\allowbreak explore\ub wh3\ub db.py} reaches $\Rrat = 1.999979$ over $25$ random seeds (and extended multi-solver searches across $>450$ Powell/DE/BFGS seeds reach $1.999997$) without ever exceeding $2$. Thus, any refutation of $\Rrat_3^{\mathrm{WH,DB}} \le 2$ would have to use genuinely multi-line interference in the remaining window $(2, 3]$.
+\end{remark}
+
+\paragraph{Open Problems.}
+Our results leave four sharply posed open problems for future investigation:
+\begin{enumerate}
+  \item \textbf{Odd-$N$ Gell-Mann Detailed-Balance Gap ($2N-2$ vs.\ $2N$):} For every odd $N \ge 3$, Corollary~\ref{cor:exact-even} pins $\Rrat_N^{\mathrm{GM,DB}} \in [2N-2, 2N]$. Does $\Rrat_N^{\mathrm{GM,DB}} = 2N - 2$ hold for odd $N$ as well (in particular, is $\Rrat_3^{\mathrm{GM,DB}} = 4$, or can a rank-deficient $\suThree$ configuration exploit the $K_7$ clique to exceed $4$)?
+  \item \textbf{Multi-Line Detailed-Balance Weyl--Heisenberg at $N=3$:} Prove or refute $\Rrat_3^{\mathrm{WH,DB}} = 2$ (and determine the exact chiral supremum $\Rrat_3^{\mathrm{WH}} \in [2.5502, 3]$).
+  \item \textbf{Composite Dimensions with $\psi(N) \ge 2N$ ($N = 6, 12, \dots$):} At $N = 6$, $\Rrat_6^{\mathrm{GM,DB}} = 10$ is exact while $\psi(6) - 1 = 11$. Does chiral Weyl--Heisenberg beat $10$ at $N=6$, or is $\Rrat_6^{\mathrm{WH}} \le 10$?
+  \item \textbf{Global Basis Optimum $\Rrat_N^{\max}$:} Over \emph{all} orthonormal bases $\mathcal{E}$ of $\slN$, what is the asymptotic growth of $\Rrat_N^{\max}$? Because every normal basis must have an Abelian Cartan-like or commuting structure limited by maximal Abelian subalgebras, does $\Rrat_N^{\max} = \Theta(N)$ universally, or can a non-standard basis with high chromatic number $\chi(G_{\mathcal{E}}) \gg N$ achieve superlinear rectification?
+\end{enumerate}
+
+\section{Formal Verification, Honest Scope Boundary, and Reproducibility}\label{sec:verif}
+
+Every theorem and certificate in this paper is backed by a two-tier, zero-float verification pipeline in the companion MIT repository \url{https://github.com/lluiseriksson/chromatic-ceilings-detailed-balance-chiral-rectification} (tag \texttt{v1.0.0}):
+
+\begin{enumerate}
+  \item \textbf{Standalone Lean~4.36.0 Formalization (24 Audited Theorems):} File \leanid{lean/\allowbreak Chromatic\allowbreak Detailed\allowbreak Balance.lean} compiles cleanly under \leanid{-DwarningAsError=true} with zero Mathlib dependencies (\leanid{Init} only), zero \leanid{sorry}, and zero \leanid{native\ub decide}. File \leanid{lean/\allowbreak AuditAxioms.lean} runs \leanid{\#print axioms} on all 24 theorems, verifying exclusive dependence on Lean's core axioms (\leanid{propext}, \leanid{Classical.choice}, \leanid{Quot.sound}, or a strict subset; Theorem~\leanid{witM\ub rayleigh} uses zero axioms). Table~\ref{tab:lean} gives the exact scope boundary of every Lean theorem.
+  \item \textbf{AST-Audited Zero-Float SymPy Suite (8/8 \leanid{pytest} PASSED):} Script \leanid{scripts/\allowbreak verify\ub zero\ub float.py} is guarded by a strict AST test (\leanid{test\ub ast\ub zero\ub float\ub and\ub zero\ub true\ub division}) forbidding floating-point literals, \leanid{float()} calls, and \leanid{/} true-division operators. The remaining 7 tests independently verify: (i)~the symbolic chromatic pinching identities for $c=2,3,4$; (ii)~the exact $\psi(N)$ maximal cyclic subgroup covers of $\mathbb{Z}_N^2 \setminus \{0\}$ for $N=2,\dots,9$; (iii)~the cyclic $1$-factorization colorings of $G_{\mathrm{GM}}(N)$ for $N=2,\dots,8$; (iv)~the non-asymptotic Book proof $\Mcoh = (J_{N-1}-I_{N-1}) \oplus 0_{N^2-N}$ for $N=4,5,6$; (v)~the exact symbolic $(\varepsilon, \Gamma)$ limit of Theorem~\ref{thm:2N2} on the full $(N^2-1)\times(N^2-1)$ matrix for $N=2,3,4,5$; (vi)~first-principles verification on our $N=3$ witness of unitality, GNS detailed balance, the full $24\times 24$ Choi pencil equalities $G_1 = \frac{1}{2}\mathcal{D}^*\mathcal{D}$ and $G_2^{\mathrm{coh}}(\delta_{-H}) = \frac{1}{2}\mathcal{D}^*(\Mcoh \otimes I_3)\mathcal{D}$, the integer matrix $M_{\mathrm{int}}$, the $K=1$ Cholesky + diagonal-dominance certificate, and all $8$ Sylvester leading principal minors (Berkowitz); and (vii)~the exact rational $7\times 7$ Schur-complement $LDL^T$ certificate proving $\Rrat_4^{\mathrm{GM,DB}} \ge 21573485749/\allowbreak 3966270000 > 5$.
+  \item \textbf{Isolated 35-Digit Data \& Exploratory Code:} Figure~1 coordinates are generated independently at 35 decimal digits by \leanid{scripts/\allowbreak compute\ub fig1\ub coords.py} (\leanid{data/\allowbreak fig1\ub chromatic\ub separation.json}), and exploratory $N=3$ detailed-balance Weyl--Heisenberg optimization is isolated in \leanid{scripts/\allowbreak explore\ub wh3\ub db.py}.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Transparent scope mapping between manuscript results and all 24 audited standalone Lean~4.36.0 theorems in \leanid{lean/\allowbreak ChromaticDetailedBalance.lean} (\leanid{AuditAxioms.lean}, core axioms only).}\label{tab:lean}
+\small
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{8.6cm}@{}}
+\toprule
+Manuscript Result & Scope & Audited Lean~4.36.0 Theorems (\leanid{AuditAxioms.lean}) \\
+\midrule
+Quadratic/PSD Core & All-$n$ $\mathbb{Z}$ & \leanid{gram\ub quad\ub eq\ub normSq}, \leanid{gram\ub quad\ub nonneg}, \leanid{diag\ub dom\ub quad\ub nonneg}, \leanid{cholesky\ub dd\ub psd} \\
+Theorem~\ref{thm:chromatic} & All-$n,c$ $\mathbb{Z}$ & \leanid{chromatic\ub pinching\ub norm\ub sum}, \leanid{chromatic\ub pinching\ub quad\ub sum}, \leanid{chromatic\ub pinching\ub ceiling}, \leanid{bipartite\ub norm\ub preserved}, \leanid{bipartite\ub quad\ub negated} \\
+Corollary~\ref{cor:wh-dedekind} & Core + $N=3,4$ & \leanid{wh\ub cyclic\ub subgroup\ub commutes}, \leanid{wh3\ub four\ub coloring\ub valid}, \leanid{wh4\ub six\ub coloring\ub valid} \\
+Corollary~\ref{cor:gm-vizing} & All even $N$ + $N=3$ & \leanid{kn\ub even\ub one\ub factorization\ub valid}, \leanid{gm3\ub chromatic\ub number\ub seven} \\
+Theorems~\ref{thm:book}--\ref{thm:2N2} & All-$m$ core & \leanid{reciprocal\ub kernel\ub hadamard\ub exact}, \leanid{jMinusI\ub all\ub ones\ub eig}, \leanid{jMinusI\ub orth\ub eig}, \leanid{jMinusI\ub spectral\ub lower\ub bound} \\
+Theorem~\ref{thm:prime-sep} & All $p^k \ge 3$ arith. & \leanid{prime\ub power\ub strict\ub separation\ub arith} \\
+Theorem~\ref{thm:witnesses} (1) & Full $N=3$ kernel & \leanid{witM\ub first\ub principles}, \leanid{witM\ub rayleigh}, \leanid{witM\ub global\ub lower\ub bound}, \leanid{su3\ub gellmann\ub strictly\ub beats\ub all\ub chiral\ub wh3} \\
+Proposition~\ref{prop:single-line} & Full $N=3$ graph & \leanid{wh3\ub single\ub line\ub three\ub coloring} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Honest Scope Boundary and AI Disclosure.}
+Our Lean~4 formalization mechanizes the finite-dimensional integer quadratic-form pinching theory (all $n, c$), the cyclic $1$-factorization of $K_{2m}$ (all even $N$), the spectrum of $J_m - I_m$ (all $m$), the prime-power arithmetic separation (all $p^k \ge 3$), and the complete $N=3$ Gell-Mann witness certificate from $\suThree$ structure constants; the continuous Weyl-perturbation limit of Theorem~\ref{thm:2N2}, the general-$N$ CRT enumeration of $\psi(N)$, and the $N=4$ Schur-complement certificate are proved analytically in Sections~\ref{sec:chromatic}--\ref{sec:separation} and corroborated symbolically in zero-float SymPy for $N \le 9$. For odd $N \ge 3$, $\Rrat_N^{\mathrm{GM,DB}}$ remains bracketed in $[2N-2, 2N]$, and $\Rrat_3^{\mathrm{WH,DB}} \le 2$ for multi-line Hamiltonians remains open. All mathematical proofs, symbolic verification scripts, and Lean~4 formalizations were developed by the author in collaboration with Google Antigravity, with every mechanized theorem and exact symbolic certificate verified independently by the Lean~4.36.0 kernel and zero-float SymPy computation.
+
+\appendix
+\section{Explicit Integer Witness Matrix \texorpdfstring{$M_{\mathrm{int}}$}{M\_int} and Shifted Cholesky Factor \texorpdfstring{$R_{\mathrm{chol}}$}{R\_chol}}\label{app:witness}
+
+For complete self-containment of Theorem~\ref{thm:witnesses} (Part~1), Tables~\ref{tab:witM} and~\ref{tab:witR} list all entries of the pure-integer $8\times 8$ witness matrix $M_{\mathrm{int}} = \frac{2200\sqrt{2}}{21}\Mcoh(\gamma, H)$ and the upper-triangular integer Cholesky factor $R_{\mathrm{chol}}$ certifying $M_{\mathrm{int}} + 40000 I_8 = R_{\mathrm{chol}}^T R_{\mathrm{chol}} + \mathrm{Rem} > 0$ (minimum diagonal-dominance margin of $\mathrm{Rem}$ is $+128$ across all $8$ rows).
+
+\begin{table}[ht!]
+\centering
+\caption{Exact symmetric traceless integer witness matrix $M_{\mathrm{int}} = \frac{2200\sqrt{2}}{21}\Mcoh(\gamma, H) \in \mathbb{Z}^{8\times 8}$ generated from~\eqref{eq:n3-params} with exact $\sqrt{3}$ cancellation.}\label{tab:witM}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}crrrrrrrr@{}}
+\toprule
+Row & Col 0 & Col 1 & Col 2 & Col 3 & Col 4 & Col 5 & Col 6 & Col 7 \\
+\midrule
+0 & $0$ & $0$ & $0$ & $0$ & $-3300$ & $-210$ & $-3840$ & $0$ \\
+1 & $0$ & $0$ & $0$ & $0$ & $-1650$ & $-420$ & $1920$ & $0$ \\
+2 & $0$ & $0$ & $0$ & $0$ & $-3300$ & $210$ & $3840$ & $0$ \\
+3 & $0$ & $0$ & $0$ & $0$ & $33000$ & $33000$ & $38400$ & $32890$ \\
+4 & $-3300$ & $-1650$ & $-3300$ & $33000$ & $0$ & $27900$ & $33000$ & $32560$ \\
+5 & $-210$ & $-420$ & $210$ & $33000$ & $27900$ & $0$ & $33000$ & $29879$ \\
+6 & $-3840$ & $1920$ & $3840$ & $38400$ & $33000$ & $33000$ & $0$ & $29516$ \\
+7 & $0$ & $0$ & $0$ & $32890$ & $32560$ & $29879$ & $29516$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht!]
+\centering
+\caption{Exact upper-triangular $K=1$ integer Cholesky factor $R_{\mathrm{chol}} \in \mathbb{Z}^{8\times 8}$ (entries in $[-90, 199]$) certifying $M_{\mathrm{int}} + 40000 I_8 = R_{\mathrm{chol}}^T R_{\mathrm{chol}} + \mathrm{Rem} > 0$; blank entries are zero.}\label{tab:witR}
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}crrrrrrrr@{}}
+\toprule
+Row & Col 0 & Col 1 & Col 2 & Col 3 & Col 4 & Col 5 & Col 6 & Col 7 \\
+\midrule
+0 & $199$ & $0$ & $0$ & $0$ & $-17$ & $-1$ & $-19$ & $0$ \\
+1 & & $199$ & $0$ & $0$ & $-8$ & $-2$ & $10$ & $0$ \\
+2 & & & $199$ & $0$ & $-17$ & $1$ & $19$ & $0$ \\
+3 & & & & $199$ & $166$ & $166$ & $193$ & $165$ \\
+4 & & & & & $106$ & $3$ & $9$ & $48$ \\
+5 & & & & & & $109$ & $8$ & $21$ \\
+6 & & & & & & & $34$ & $-90$ \\
+7 & & & & & & & & $37$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+{\footnotesize
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\end{document}

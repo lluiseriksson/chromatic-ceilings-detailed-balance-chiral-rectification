@@ -1,0 +1,11 @@
+name = "ChromaticDetailedBalance"
+version = "0.1.0"
+defaultTargets = ["ChromaticDetailedBalance", "AuditAxioms"]
+
+[[lean_lib]]
+name = "ChromaticDetailedBalance"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "AuditAxioms"
+moreLeanArgs = ["-DwarningAsError=true"]
